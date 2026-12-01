@@ -59,6 +59,7 @@
             "text": "",
             "enlarge_text": false,
             "button_label": "",
+            "button_style": "button",
             "overlay_position": "position--hcenter position--vcenter",
             "overlay_position_mobile": "position--hcenter-xs position--vcenter-xs"
           }
@@ -90,7 +91,7 @@
         "title_size": 48,
         "title_width": 12,
         "heading_h1": false,
-        "text": "<p>* Sản phẩm mở bán trong thời gian từ ngày 22/11 - 30/11<br/>* Bắt đầu đi đơn từ ngày 25/11<br/>* Không đổi trả hàng</p>",
+        "text": "<p>* Sản phẩm mở bán trong thời gian từ ngày 22/11 - 12/12<br/>* Bắt đầu đi đơn từ ngày 25/11<br/>* Không đổi trả hàng</p>",
         "image_width": 120,
         "button_label": "",
         "button_link": "",
@@ -280,6 +281,7 @@
             "text": "",
             "enlarge_text": false,
             "button_label": "",
+            "button_style": "button",
             "overlay_position": "position--hcenter position--vcenter",
             "overlay_position_mobile": "position--hcenter-xs position--vcenter-xs"
           }
@@ -297,6 +299,7 @@
             "text": "",
             "enlarge_text": false,
             "button_label": "",
+            "button_style": "button",
             "overlay_position": "position--hcenter position--vcenter",
             "overlay_position_mobile": "position--hcenter-xs position--vcenter-xs"
           }
@@ -314,6 +317,7 @@
             "text": "",
             "enlarge_text": false,
             "button_label": "",
+            "button_style": "button",
             "overlay_position": "position--hcenter position--vcenter",
             "overlay_position_mobile": "position--hcenter-xs position--vcenter-xs"
           }
