@@ -87,13 +87,13 @@
       "settings": {
         "height": "fixed",
         "height_desktop": 360,
-        "height_mobile": 340,
+        "height_mobile": 260,
         "full_width": true,
         "mobile_overlay_under": false,
         "overlay_style_tint": false,
         "slide_transition": "slide",
         "slide_navigation": "dots",
-        "autoplay": true,
+        "autoplay": false,
         "autoplay_speed": 7
       }
     },
