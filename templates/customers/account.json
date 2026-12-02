@@ -86,7 +86,7 @@
       "name": "Slideshow",
       "settings": {
         "height": "fixed",
-        "height_desktop": 360,
+        "height_desktop": 300,
         "height_mobile": 260,
         "full_width": true,
         "mobile_overlay_under": false,
