@@ -42,8 +42,8 @@
         "image_AD6YEJ": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/banner_copy2.jpg",
-            "mobile_image": "shopify://shop_images/banner_copy.jpg",
+            "image": "shopify://shop_images/2aOboRGgBE3ZAnju8pYP3q6n4tEZILaKJq3vTcJ6.jpg",
+            "mobile_image": "shopify://shop_images/2aOboRGgBE3ZAnju8pYP3q6n4tEZILaKJq3vTcJ6.jpg",
             "slide_link": "/account#section-wheel",
             "subheading": "",
             "title": "",
@@ -54,8 +54,8 @@
             "enlarge_text": true,
             "button_label": "VÒNG QUAY BLACK SUN DAY",
             "button_style": "wheel_badge",
-            "overlay_position": "position--hcenter position--bottom",
-            "overlay_position_mobile": "position--hcenter-xs position--bottom-xs"
+            "overlay_position": "position--hcenter position--top",
+            "overlay_position_mobile": "position--hcenter-xs position--top-xs"
           }
         },
         "image_kyNjeg": {
@@ -85,12 +85,12 @@
       ],
       "name": "Slideshow",
       "settings": {
-        "height": "adapt",
-        "height_desktop": 520,
-        "height_mobile": 680,
+        "height": "fixed",
+        "height_desktop": 360,
+        "height_mobile": 340,
         "full_width": true,
         "mobile_overlay_under": false,
-        "overlay_style_tint": true,
+        "overlay_style_tint": false,
         "slide_transition": "slide",
         "slide_navigation": "dots",
         "autoplay": true,
