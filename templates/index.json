@@ -37,6 +37,26 @@
     "slideshow_AUtEr7": {
       "type": "slideshow",
       "blocks": {
+        "image_KarRwm": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/tt_eb397c7c-60c5-43c4-8cae-ac4b20b9947a.jpg",
+            "mobile_image": "shopify://shop_images/DSC00602-1_copy.jpg",
+            "slide_link": "shopify://collections/black-sun-day",
+            "subheading": "",
+            "title": "",
+            "title_size": 60,
+            "title_width": 12,
+            "heading_h1": false,
+            "text": "",
+            "enlarge_text": true,
+            "button_label": "",
+            "button_style": "button",
+            "overlay_position": "position--hcenter position--vcenter",
+            "overlay_position_mobile": "position--hcenter-xs position--vcenter-xs"
+          }
+        },
         "image_HkUphA": {
           "type": "image",
           "settings": {
@@ -72,25 +92,6 @@
             "button_label": "",
             "button_style": "button",
             "overlay_position": "position--hcenter position--bottom",
-            "overlay_position_mobile": "position--hcenter-xs position--vcenter-xs"
-          }
-        },
-        "image_KarRwm": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/banner_copy2.jpg",
-            "mobile_image": "shopify://shop_images/banner_copy.jpg",
-            "slide_link": "shopify://pages/helios-signature-collections",
-            "subheading": "",
-            "title": "",
-            "title_size": 60,
-            "title_width": 12,
-            "heading_h1": false,
-            "text": "",
-            "enlarge_text": true,
-            "button_label": "",
-            "button_style": "button",
-            "overlay_position": "position--hcenter position--vcenter",
             "overlay_position_mobile": "position--hcenter-xs position--vcenter-xs"
           }
         },
@@ -176,9 +177,9 @@
         }
       },
       "block_order": [
+        "image_KarRwm",
         "image_HkUphA",
         "image_nNNj6R",
-        "image_KarRwm",
         "image_qbHR3Y",
         "image_3Aawga",
         "image_nw333M",
@@ -213,7 +214,7 @@
         "min_width": 150,
         "button_style": "ghost",
         "button_background": "#fab320",
-        "button_text_color": "#FAB320",
+        "button_text_color": "#fab320",
         "button_border_color": "#fab320",
         "hover_background": "#f2f2f2",
         "hover_text_color": "#111111",
