@@ -83,6 +83,7 @@
         "image_AD6YEJ",
         "image_kyNjeg"
       ],
+      "disabled": true,
       "name": "Slideshow",
       "settings": {
         "height": "fixed",
