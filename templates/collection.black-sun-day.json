@@ -9,6 +9,46 @@
  */
 {
   "sections": {
+    "slideshow_NCdCzC": {
+      "type": "slideshow",
+      "blocks": {
+        "image_hFVMXg": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/tt_eb397c7c-60c5-43c4-8cae-ac4b20b9947a.jpg",
+            "mobile_image": "shopify://shop_images/DSC00602-1_copy.jpg",
+            "slide_link": "",
+            "subheading": "",
+            "title": "",
+            "title_size": 60,
+            "title_width": 12,
+            "heading_h1": false,
+            "text": "",
+            "enlarge_text": false,
+            "button_label": "",
+            "button_style": "button",
+            "overlay_position": "position--hcenter position--vcenter",
+            "overlay_position_mobile": "position--hcenter-xs position--vcenter-xs"
+          }
+        }
+      },
+      "block_order": [
+        "image_hFVMXg"
+      ],
+      "name": "Slideshow",
+      "settings": {
+        "height": "fixed",
+        "height_desktop": 600,
+        "height_mobile": 500,
+        "full_width": true,
+        "mobile_overlay_under": false,
+        "overlay_style_tint": false,
+        "slide_transition": "slide",
+        "slide_navigation": "dots",
+        "autoplay": true,
+        "autoplay_speed": 7
+      }
+    },
     "rich_text_kHrECN": {
       "type": "rich-text",
       "name": "Rich text",
@@ -59,6 +99,7 @@
     }
   },
   "order": [
+    "slideshow_NCdCzC",
     "rich_text_kHrECN",
     "main"
   ]
