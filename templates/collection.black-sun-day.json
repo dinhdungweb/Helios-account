@@ -9,11 +9,34 @@
  */
 {
   "sections": {
+    "rich_text_kHrECN": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "subheading": "",
+        "title": "BLACK SUN DAY - NGÀY CỦA ANH EM",
+        "title_size": 26,
+        "title_width": 40,
+        "heading_h1": false,
+        "text": "<p>Một ngày HELIOS dành cho những người đã đồng hành: câu chuyện của họ được lưu lại, có những thiết kế và đặc quyền dành riêng cho Member.</p>",
+        "image_width": 120,
+        "button_label": "",
+        "button_link": "",
+        "button_style": "auto",
+        "text_alignment": "center",
+        "enlarge_text": false,
+        "full_width": false,
+        "no_padding_bottom": false,
+        "color_scheme": "standard",
+        "color_bg": "",
+        "color_text": ""
+      }
+    },
     "main": {
       "type": "main-collection",
       "settings": {
-        "show_collection_content": true,
-        "show_collection_image": true,
+        "show_collection_content": false,
+        "show_collection_image": false,
         "description_position": "top",
         "layout": "rows",
         "grid": 4,
@@ -36,6 +59,7 @@
     }
   },
   "order": [
+    "rich_text_kHrECN",
     "main"
   ]
 }
