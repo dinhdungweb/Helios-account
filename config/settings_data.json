@@ -124,7 +124,7 @@
     "cart_currency_code_enabled": true,
     "tier_pricing_enabled": true,
     "tier_pricing_scope": "exclude_tagged",
-    "tier_pricing_product_tags": "",
+    "tier_pricing_product_tags": "mema",
     "tier_pricing_collection_handles": "",
     "tier_1_discount": 10,
     "tier_1_color_start": "rgba(0,0,0,0)",
