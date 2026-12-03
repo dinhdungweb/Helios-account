@@ -203,7 +203,7 @@
       "type": "advanced-button",
       "name": "Advanced button",
       "settings": {
-        "button_label": "ĐĂNG NHẬP ĐỂ HƯỞNG TRỌN ƯU ĐÃI",
+        "button_label": "ĐĂNG NHẬP ĐỂ HƯỞNG TRỌN ƯU ĐÃI",
         "button_link": "https://helios.vn/account",
         "open_new_tab": false,
         "aria_label": "",
