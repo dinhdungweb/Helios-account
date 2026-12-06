@@ -59,6 +59,7 @@
         },
         "image_HkUphA": {
           "type": "image",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/bn2.jpg",
             "mobile_image": "shopify://shop_images/bn1.jpg",
