@@ -244,6 +244,7 @@
           },
           "slide_fea8Dc": {
             "type": "slide",
+            "disabled": true,
             "settings": {
               "text": "ĐĂNG NHẬP ĐỂ HƯỞNG TRỌN ƯU ĐÃI",
               "link": "https://helios.vn/account"
