@@ -11,6 +11,7 @@
   "sections": {
     "background_video_responsive_ef7t3V": {
       "type": "background-video-responsive",
+      "disabled": true,
       "custom_css": [
         "#section-id-template--21001057534173__background_video_responsive_ef7t3V .video-overlay-content {bottom: 5%;}"
       ],
@@ -41,6 +42,7 @@
       "blocks": {
         "image_AD6YEJ": {
           "type": "image",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/2aOboRGgBE3ZAnju8pYP3q6n4tEZILaKJq3vTcJ6.jpg",
             "mobile_image": "shopify://shop_images/2aOboRGgBE3ZAnju8pYP3q6n4tEZILaKJq3vTcJ6.jpg",
@@ -60,7 +62,6 @@
         },
         "image_kyNjeg": {
           "type": "image",
-          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/2aOboQoBQ83T0yQJXIJHq67UNsalkJHB7bRiGxIO.jpg",
             "mobile_image": "shopify://shop_images/2aOboQoBQYJJRwODzJj7cVMEGmF6QaSRODs1VfaC.jpg",
@@ -83,10 +84,9 @@
         "image_AD6YEJ",
         "image_kyNjeg"
       ],
-      "disabled": true,
       "name": "Slideshow",
       "settings": {
-        "height": "fixed",
+        "height": "adapt",
         "height_desktop": 300,
         "height_mobile": 260,
         "full_width": true,
