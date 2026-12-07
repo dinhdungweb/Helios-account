@@ -202,6 +202,7 @@
     },
     "advanced_button_rdkKiP": {
       "type": "advanced-button",
+      "disabled": true,
       "name": "Advanced button",
       "settings": {
         "button_label": "ĐĂNG NHẬP ĐỂ HƯỞNG TRỌN ƯU ĐÃI",
