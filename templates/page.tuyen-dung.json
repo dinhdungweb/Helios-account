@@ -54,7 +54,7 @@
           "type": "job",
           "settings": {
             "job_title": "Host Livestream",
-            "department": "Marketing",
+            "department": "TMĐT",
             "unit": "",
             "location": "Hà Nội",
             "deadline": "2027-01-30",
@@ -64,27 +64,17 @@
         "job_kErJ8p": {
           "type": "job",
           "settings": {
-            "job_title": "Marketing Executive",
-            "department": "Marketing",
+            "job_title": "Nhân viên trợ live",
+            "department": "TMĐT",
             "unit": "",
             "location": "Hà Nội",
-            "deadline": "2026-12-30",
-            "apply_link": "https://docs.google.com/document/d/1muyWhHIpkvl7dgn4Q1nW7fzVzUv0ykcKqKX8tRC7mMQ/edit?usp=sharing"
-          }
-        },
-        "job_TLiKU7": {
-          "type": "job",
-          "settings": {
-            "job_title": "Chuyên viên PR",
-            "department": "Marketing",
-            "unit": "",
-            "location": "Hà Nội",
-            "deadline": "2026-12-30",
-            "apply_link": "https://docs.google.com/document/d/13nF8fARGKW2D4LXuVAu1qOE0y_xu_LxWGudf88UgAkM/edit?usp=sharing"
+            "deadline": "2027-01-30",
+            "apply_link": "https://docs.google.com/document/d/1waDtFlr4EanCUG_mWufRCHW0DNcYa5kfS5hVhr9Gj_A/edit?usp=sharing"
           }
         },
         "job_XmmT44": {
           "type": "job",
+          "disabled": true,
           "settings": {
             "job_title": "Trợ lý vận hành",
             "department": "Trợ lý",
@@ -96,6 +86,7 @@
         },
         "job_ebazg7": {
           "type": "job",
+          "disabled": true,
           "settings": {
             "job_title": "Kiểm soát nội bộ",
             "department": "Trợ lý",
@@ -107,6 +98,7 @@
         },
         "job_kWrJqM": {
           "type": "job",
+          "disabled": true,
           "settings": {
             "job_title": "Global Content",
             "department": "Global",
@@ -118,6 +110,7 @@
         },
         "job_Lzbdne": {
           "type": "job",
+          "disabled": true,
           "settings": {
             "job_title": "Host Livestream",
             "department": "TMDT",
@@ -134,7 +127,6 @@
         "job_VqdftB",
         "job_XEnHxc",
         "job_kErJ8p",
-        "job_TLiKU7",
         "job_XmmT44",
         "job_ebazg7",
         "job_kWrJqM",
