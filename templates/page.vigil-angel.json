@@ -1,0 +1,147 @@
+{
+  "sections": {
+    "main": {
+      "type": "vigil-angel-landing",
+      "blocks": {
+        "product_pendant": {
+          "type": "product",
+          "settings": {
+            "title": "Vigil Angel Pendant",
+            "subtitle": "Mặt dây thiên thần",
+            "tagline": "Sau đêm nay, bạn đã khác ngày hôm qua.",
+            "story": "<p>Thiên thần vá lại đôi cánh trong khung cửa vòm. Những lần vấp ngã và cả sự cô độc đã góp phần làm nên con người hôm nay.</p>",
+            "badge": "Mới"
+          }
+        },
+        "product_mini": {
+          "type": "product",
+          "settings": {
+            "title": "Vigil Angel Mini Pendant",
+            "subtitle": "Mặt dây thiên thần (nhỏ)",
+            "tagline": "Vá lại đôi cánh. Tiếp tục hành trình.",
+            "story": "<p>Một mặt dây nhỏ cho người biết trân trọng cả những vết thương đã góp phần làm nên chính mình.</p>"
+          }
+        },
+        "product_ring": {
+          "type": "product",
+          "settings": {
+            "title": "Vigil Angel Ring",
+            "subtitle": "Nhẫn thiên thần",
+            "tagline": "Trưởng thành để trở thành một điểm tựa.",
+            "story": "<p>Khi còn trẻ, ta mong được che chở. Càng trưởng thành, ta càng muốn trở thành người mà người khác có thể dựa vào.</p>"
+          }
+        },
+        "product_clasp": {
+          "type": "product",
+          "settings": {
+            "title": "Vigil Angel Clasp",
+            "subtitle": "Khóa thiên thần",
+            "tagline": "Giữ lấy những kết nối đáng quý.",
+            "story": "<p>Một biểu tượng cho người tin vào chính mình, và tin vào điều tốt lành dành cho mình.</p>"
+          }
+        },
+        "recipient_1": {
+          "type": "recipient",
+          "settings": {
+            "label": "Người từng đỡ mình qua chặng khó",
+            "product_number": 1,
+            "hint": "Vigil Angel Pendant: đôi cánh được vá, cho người đã ở đó khi bạn vấp ngã."
+          }
+        },
+        "recipient_2": {
+          "type": "recipient",
+          "settings": {
+            "label": "Người đang tự vá đôi cánh của mình",
+            "product_number": 2,
+            "hint": "Vigil Angel Mini: một lời nhắn nhỏ rằng họ sẽ đi tiếp được."
+          }
+        },
+        "recipient_3": {
+          "type": "recipient",
+          "settings": {
+            "label": "Người mình muốn trở thành điểm tựa",
+            "product_number": 3,
+            "hint": "Vigil Angel Ring: cho người đã đủ vững để người khác dựa vào."
+          }
+        },
+        "recipient_4": {
+          "type": "recipient",
+          "settings": {
+            "label": "Một kết nối muốn giữ thật lâu",
+            "product_number": 4,
+            "hint": "Vigil Angel Clasp: giữ lấy những kết nối đáng quý."
+          }
+        },
+        "detail_wings": {
+          "type": "detail",
+          "settings": { "caption": "Đôi cánh được vá", "text": "Không còn nguyên vẹn, nhưng vững hơn ngày hôm qua." }
+        },
+        "detail_arch": {
+          "type": "detail",
+          "settings": { "caption": "Khung cửa vòm", "text": "Nửa đêm, bên khung cửa sổ, người chiến binh lặng lẽ vá cánh." }
+        },
+        "detail_back": {
+          "type": "detail",
+          "settings": { "caption": "Mặt sau 925 HELIOS", "text": "Dấu khắc bạc S925 và biểu tượng HELIOS." }
+        },
+        "faq_size": {
+          "type": "faq",
+          "settings": {
+            "question": "Tặng nhẫn mà chưa biết size người nhận thì sao?",
+            "answer": "<p>Bạn có thể xem hướng dẫn đo size trên trang sản phẩm, hoặc chọn nhận tại cửa hàng để thử trực tiếp. Việc đổi size áp dụng theo chính sách hiện hành của HELIOS.</p>"
+          }
+        },
+        "faq_message": {
+          "type": "faq",
+          "settings": {
+            "question": "Lời nhắn của tôi được gửi kèm như thế nào?",
+            "answer": "<p>Lời nhắn bạn viết được lưu cùng sản phẩm trong đơn hàng để HELIOS chuẩn bị món quà.</p>"
+          }
+        },
+        "faq_delivery": {
+          "type": "faq",
+          "settings": {
+            "question": "Bao lâu tôi nhận được hàng?",
+            "answer": "<p>Thời gian giao phụ thuộc khu vực nhận. Xem mục “Quà đến tay đúng lúc” ở trên, hoặc nhắn HELIOS để được xác nhận hạn giao.</p>"
+          }
+        },
+        "faq_warranty": {
+          "type": "faq",
+          "settings": {
+            "question": "Sản phẩm được bảo hành ra sao?",
+            "answer": "<p>Xem chi tiết tại <a href=\"/pages/chinh-sach-bao-hanh\">chính sách bảo hành</a> của HELIOS.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "product_pendant",
+        "product_mini",
+        "product_ring",
+        "product_clasp",
+        "recipient_1",
+        "recipient_2",
+        "recipient_3",
+        "recipient_4",
+        "detail_wings",
+        "detail_arch",
+        "detail_back",
+        "faq_size",
+        "faq_message",
+        "faq_delivery",
+        "faq_warranty"
+      ],
+      "settings": {
+        "background_color": "#0b0a09",
+        "text_color": "#ecebe7",
+        "accent_color": "#e9d9b6",
+        "hero_eyebrow": "Vigil Angel · Silver 925 · 15.12",
+        "hero_title": "Gửi người từng nâng mình dậy.",
+        "hero_text": "Có những trận chiến chỉ mình anh biết. Cuối năm nay, gửi một đôi cánh cho người đã ở đó.",
+        "hero_button_label": "Chọn món để trao",
+        "hero_link_label": "Đọc câu chuyện",
+        "pickup_switch_date": "2026-12-22"
+      }
+    }
+  },
+  "order": ["main"]
+}

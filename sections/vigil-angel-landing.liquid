@@ -1,0 +1,377 @@
+{%- comment -%}
+  Vigil Angel landing (Noel / Thiên Thần · 12.2026)
+  Flow: Hero (arch window) → Spirit → Gift steps (recipient → message → product) → Details → Delivery → FAQ → Closing.
+  Products are picked per block; the gift message is sent as the line item property "Lời nhắn".
+{%- endcomment -%}
+{{ 'vigil-angel-landing.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'vigil-angel-landing.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign product_blocks = section.blocks | where: 'type', 'product'
+  assign recipient_blocks = section.blocks | where: 'type', 'recipient'
+  assign detail_blocks = section.blocks | where: 'type', 'detail'
+  assign faq_blocks = section.blocks | where: 'type', 'faq'
+  assign message_key = section.settings.message_property | default: 'Lời nhắn'
+-%}
+
+<vigil-angel-landing
+  id="VigilAngel-{{ section.id }}"
+  class="val header-overlap-section needs-alt-logo"
+  data-message-key="{{ message_key | escape }}"
+  data-pickup-date="{{ section.settings.pickup_switch_date | escape }}"
+  data-cart-url="{{ routes.cart_url }}"
+  data-text-adding="{{ section.settings.text_adding | escape }}"
+  data-text-added="{{ section.settings.text_added | escape }}"
+  data-text-error="{{ section.settings.text_error | escape }}"
+  style="--val-bg: {{ section.settings.background_color }}; --val-text: {{ section.settings.text_color }}; --val-accent: {{ section.settings.accent_color }};"
+>
+  {%- comment -%} HERO {%- endcomment -%}
+  <section class="val-hero">
+    <div class="val-hero__glow" aria-hidden="true"></div>
+    <div class="val-hero__copy">
+      {%- if section.settings.hero_eyebrow != blank -%}<p class="val-eyebrow">{{ section.settings.hero_eyebrow | escape }}</p>{%- endif -%}
+      <h1 class="val-hero__title">{{ section.settings.hero_title | escape }}</h1>
+      {%- if section.settings.hero_text != blank -%}<p class="val-hero__text">{{ section.settings.hero_text | escape }}</p>{%- endif -%}
+      <div class="val-hero__actions">
+        {%- if section.settings.hero_button_label != blank -%}
+          <a class="val-btn val-btn--solid" href="#val-gift-{{ section.id }}">{{ section.settings.hero_button_label | escape }}</a>
+        {%- endif -%}
+        {%- if section.settings.hero_link_label != blank -%}
+          <a class="val-btn val-btn--ghost" href="#val-spirit-{{ section.id }}">{{ section.settings.hero_link_label | escape }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="val-arch val-hero__arch">
+      <div class="val-arch__inner">
+        {%- if section.settings.hero_video != blank -%}
+          {{ section.settings.hero_video | video_tag: image_size: '1200x', autoplay: true, loop: true, muted: true, controls: false, playsinline: true, class: 'val-arch__media' }}
+        {%- elsif section.settings.hero_image != blank -%}
+          {{ section.settings.hero_image | image_url: width: 1400 | image_tag: class: 'val-arch__media', loading: 'eager', fetchpriority: 'high', sizes: '(max-width: 749px) 90vw, 40vw', widths: '600, 900, 1200, 1400', alt: section.settings.hero_alt }}
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'val-arch__media val-arch__media--placeholder' }}
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} SPIRIT {%- endcomment -%}
+  {%- if section.settings.spirit_text != blank -%}
+    <section class="val-spirit" id="val-spirit-{{ section.id }}">
+      <div class="val-spirit__text">{{ section.settings.spirit_text }}</div>
+      {%- if section.settings.spirit_signature != blank -%}<p class="val-spirit__sign">{{ section.settings.spirit_signature | escape }}</p>{%- endif -%}
+    </section>
+  {%- endif -%}
+
+  {%- comment -%} GIFT: recipient → message → product {%- endcomment -%}
+  <section class="val-gift" id="val-gift-{{ section.id }}">
+    <header class="val-head">
+      <h2 class="val-h2">{{ section.settings.gift_title | escape }}</h2>
+      {%- if section.settings.gift_text != blank -%}<p class="val-head__text">{{ section.settings.gift_text | escape }}</p>{%- endif -%}
+    </header>
+
+    <div class="val-steps">
+      {%- if recipient_blocks.size > 0 -%}
+        <div class="val-step">
+          <p class="val-step__label">{{ section.settings.step_recipient_label | escape }}</p>
+          <div class="val-chips" role="group" aria-label="{{ section.settings.step_recipient_label | escape }}">
+            {%- for block in recipient_blocks -%}
+              <button type="button" class="val-chip" data-val-recipient="{{ block.settings.product_number }}" data-hint="{{ block.settings.hint | escape }}" aria-pressed="false" {{ block.shopify_attributes }}>
+                {{ block.settings.label | escape }}
+              </button>
+            {%- endfor -%}
+          </div>
+          <p class="val-step__hint" data-val-hint aria-live="polite"></p>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.show_message -%}
+        <div class="val-step">
+          <label class="val-step__label" for="ValMessage-{{ section.id }}">{{ section.settings.step_message_label | escape }}</label>
+          <textarea
+            id="ValMessage-{{ section.id }}"
+            class="val-message"
+            data-val-message
+            maxlength="{{ section.settings.message_max }}"
+            rows="3"
+            placeholder="{{ section.settings.message_placeholder | escape }}"
+          ></textarea>
+          <div class="val-message__meta">
+            <div class="val-samples">
+              {%- for i in (1..3) -%}
+                {%- capture sample_key -%}message_sample_{{ i }}{%- endcapture -%}
+                {%- assign sample = section.settings[sample_key] -%}
+                {%- if sample != blank -%}
+                  <button type="button" class="val-sample" data-val-sample="{{ sample | escape }}">{{ sample | escape }}</button>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+            <span class="val-count"><span data-val-count>0</span>/{{ section.settings.message_max }}</span>
+          </div>
+          {%- if section.settings.message_note != blank -%}<p class="val-step__hint">{{ section.settings.message_note | escape }}</p>{%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="val-products" id="val-products-{{ section.id }}">
+      {%- for block in product_blocks -%}
+        {%- assign p = block.settings.product -%}
+        {%- assign display_title = block.settings.title | default: p.title -%}
+        <article class="val-card" data-val-card="{{ forloop.index }}" {{ block.shopify_attributes }}>
+          <div class="val-card__media">
+            {%- assign img_1 = block.settings.image | default: p.featured_media.preview_image -%}
+            {%- assign img_2 = block.settings.image_hover -%}
+            {%- if img_1 != blank -%}
+              {{ img_1 | image_url: width: 900 | image_tag: class: 'val-card__img', loading: 'lazy', sizes: '(max-width: 749px) 90vw, 25vw', widths: '400, 600, 900', alt: display_title }}
+              {%- if img_2 != blank -%}
+                {{ img_2 | image_url: width: 900 | image_tag: class: 'val-card__img val-card__img--hover', loading: 'lazy', sizes: '(max-width: 749px) 90vw, 25vw', widths: '400, 600, 900', alt: '' }}
+              {%- endif -%}
+            {%- else -%}
+              {{ 'product-1' | placeholder_svg_tag: 'val-card__img val-card__img--placeholder' }}
+            {%- endif -%}
+            {%- if block.settings.badge != blank -%}<span class="val-card__badge">{{ block.settings.badge | escape }}</span>{%- endif -%}
+          </div>
+
+          <div class="val-card__body">
+            <h3 class="val-card__title">{{ display_title | escape }}</h3>
+            {%- if block.settings.subtitle != blank -%}<p class="val-card__sub">{{ block.settings.subtitle | escape }}</p>{%- endif -%}
+            {%- if block.settings.tagline != blank -%}<p class="val-card__tagline">{{ block.settings.tagline | escape }}</p>{%- endif -%}
+            {%- if block.settings.story != blank -%}<div class="val-card__story">{{ block.settings.story }}</div>{%- endif -%}
+
+            {%- if p != blank -%}
+              <p class="val-card__price">
+                {%- if p.price_varies -%}{{ section.settings.text_from | escape }} {% endif -%}
+                {{ p.price_min | money }}
+              </p>
+
+              <form class="val-card__form" data-val-form novalidate>
+                {%- if p.has_only_default_variant -%}
+                  <input type="hidden" name="id" value="{{ p.selected_or_first_available_variant.id }}">
+                {%- else -%}
+                  <label class="visually-hidden" for="ValVariant-{{ block.id }}">{{ p.options.first | escape }}</label>
+                  <select id="ValVariant-{{ block.id }}" name="id" class="val-select">
+                    {%- for v in p.variants -%}
+                      <option value="{{ v.id }}"{% unless v.available %} disabled{% endunless %}{% if v == p.selected_or_first_available_variant %} selected{% endif %}>
+                        {{ v.title | escape }}{% if v.price != p.price_min %} · {{ v.price | money }}{% endif %}{% unless v.available %} · {{ section.settings.text_sold_out | escape }}{% endunless %}
+                      </option>
+                    {%- endfor -%}
+                  </select>
+                {%- endif -%}
+
+                <button type="submit" class="val-btn val-btn--solid val-card__add"{% unless p.available %} disabled{% endunless %}>
+                  {%- if p.available -%}{{ section.settings.text_add | escape }}{%- else -%}{{ section.settings.text_sold_out | escape }}{%- endif -%}
+                </button>
+                <p class="val-card__status" data-val-status aria-live="polite"></p>
+              </form>
+              <a class="val-card__link" href="{{ p.url }}">{{ section.settings.text_view | escape }}</a>
+            {%- else -%}
+              <p class="val-card__soon">{{ section.settings.text_coming | escape }}</p>
+            {%- endif -%}
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </section>
+
+  {%- comment -%} DETAILS {%- endcomment -%}
+  {%- if detail_blocks.size > 0 -%}
+    <section class="val-details">
+      <header class="val-head">
+        <h2 class="val-h2">{{ section.settings.details_title | escape }}</h2>
+        {%- if section.settings.details_text != blank -%}<p class="val-head__text">{{ section.settings.details_text | escape }}</p>{%- endif -%}
+      </header>
+      <div class="val-details__grid">
+        {%- for block in detail_blocks -%}
+          <figure class="val-detail" {{ block.shopify_attributes }}>
+            <div class="val-arch val-arch--small"><div class="val-arch__inner">
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 900 | image_tag: class: 'val-arch__media', loading: 'lazy', sizes: '(max-width: 749px) 80vw, 30vw', widths: '400, 600, 900', alt: block.settings.caption }}
+              {%- else -%}
+                {{ 'detailed-apparel-1' | placeholder_svg_tag: 'val-arch__media val-arch__media--placeholder' }}
+              {%- endif -%}
+            </div></div>
+            <figcaption>
+              <strong>{{ block.settings.caption | escape }}</strong>
+              {%- if block.settings.text != blank -%}<span>{{ block.settings.text | escape }}</span>{%- endif -%}
+            </figcaption>
+          </figure>
+        {%- endfor -%}
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- comment -%} DELIVERY {%- endcomment -%}
+  {%- if section.settings.delivery_text != blank or section.settings.pickup_text != blank -%}
+    <section class="val-delivery">
+      <h2 class="val-h2">{{ section.settings.delivery_title | escape }}</h2>
+      <div class="val-delivery__grid">
+        {%- if section.settings.delivery_text != blank -%}
+          <div class="val-delivery__item" data-val-ship>
+            <h3>{{ section.settings.delivery_heading | escape }}</h3>
+            {{ section.settings.delivery_text }}
+          </div>
+        {%- endif -%}
+        {%- if section.settings.pickup_text != blank -%}
+          <div class="val-delivery__item" data-val-pickup>
+            <h3>{{ section.settings.pickup_heading | escape }}</h3>
+            {{ section.settings.pickup_text }}
+            {%- if section.settings.pickup_link != blank -%}
+              <a class="val-btn val-btn--ghost" href="{{ section.settings.pickup_link }}">{{ section.settings.pickup_link_label | escape }}</a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- comment -%} FAQ {%- endcomment -%}
+  {%- if faq_blocks.size > 0 -%}
+    <section class="val-faq">
+      <h2 class="val-h2">{{ section.settings.faq_title | escape }}</h2>
+      {%- for block in faq_blocks -%}
+        <details class="val-faq__item" {{ block.shopify_attributes }}>
+          <summary>{{ block.settings.question | escape }}</summary>
+          <div class="val-faq__answer">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </section>
+  {%- endif -%}
+
+  {%- comment -%} CLOSING {%- endcomment -%}
+  {%- if section.settings.closing_title != blank -%}
+    <section class="val-closing">
+      <p class="val-closing__title">{{ section.settings.closing_title | escape }}</p>
+      {%- if section.settings.closing_button_label != blank -%}
+        <a class="val-btn val-btn--solid" href="#val-gift-{{ section.id }}">{{ section.settings.closing_button_label | escape }}</a>
+      {%- endif -%}
+    </section>
+  {%- endif -%}
+</vigil-angel-landing>
+
+{% schema %}
+{
+  "name": "Vigil Angel landing",
+  "tag": "div",
+  "class": "section-vigil-angel",
+  "max_blocks": 24,
+  "settings": [
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#0b0a09" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#ecebe7" },
+    { "type": "color", "id": "accent_color", "label": "Accent (candle ivory)", "default": "#e9d9b6" },
+
+    { "type": "header", "content": "Hero" },
+    { "type": "video", "id": "hero_video", "label": "Hero video (inside the arch)", "info": "6–8s loop: a hand giving the Vigil Angel Pendant. Portrait 3:4 recommended." },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero image (used when no video)" },
+    { "type": "text", "id": "hero_alt", "label": "Hero image alt text", "default": "Đôi tay trao mặt dây Vigil Angel" },
+    { "type": "text", "id": "hero_eyebrow", "label": "Eyebrow", "default": "Vigil Angel · Silver 925 · 15.12" },
+    { "type": "text", "id": "hero_title", "label": "Heading", "default": "Gửi người từng nâng mình dậy." },
+    { "type": "textarea", "id": "hero_text", "label": "Text", "default": "Có những trận chiến chỉ mình anh biết. Cuối năm nay, gửi một đôi cánh cho người đã ở đó." },
+    { "type": "text", "id": "hero_button_label", "label": "Main button", "default": "Chọn món để trao" },
+    { "type": "text", "id": "hero_link_label", "label": "Second button", "default": "Đọc câu chuyện" },
+
+    { "type": "header", "content": "Spirit" },
+    { "type": "richtext", "id": "spirit_text", "label": "Spirit text", "default": "<p>Nửa đêm, bên khung cửa sổ, một người chiến binh lặng lẽ vá lại đôi cánh của mình.</p><p>Có những lần vấp ngã chỉ mình anh biết. Và có một người đã ở đó, đỡ anh dậy.</p><p>Sau đêm ấy, đôi cánh không còn nguyên vẹn. Nhưng anh đã trưởng thành hơn chính mình ngày hôm qua.</p>" },
+    { "type": "text", "id": "spirit_signature", "label": "Signature line", "default": "HELIOS chọn hình tượng thiên thần vá cánh để kể về những ngày như thế." },
+
+    { "type": "header", "content": "Gift steps" },
+    { "type": "text", "id": "gift_title", "label": "Heading", "default": "Trao một đôi cánh" },
+    { "type": "text", "id": "gift_text", "label": "Text", "default": "Nghĩ đến một người. Viết cho họ một lời. Rồi chọn món hợp với họ." },
+    { "type": "text", "id": "step_recipient_label", "label": "Recipient step label", "default": "Bạn muốn trao cho ai?" },
+    { "type": "checkbox", "id": "show_message", "label": "Show gift message field", "default": true },
+    { "type": "text", "id": "step_message_label", "label": "Message step label", "default": "Viết một lời cho họ" },
+    { "type": "text", "id": "message_placeholder", "label": "Message placeholder", "default": "Tôi tặng bạn vì…" },
+    { "type": "range", "id": "message_max", "label": "Message max length", "min": 60, "max": 250, "step": 10, "default": 150 },
+    { "type": "text", "id": "message_property", "label": "Line item property name", "default": "Lời nhắn", "info": "Shown on the cart and order next to the item." },
+    { "type": "text", "id": "message_sample_1", "label": "Sample message 1", "default": "Tôi tặng bạn vì năm ấy bạn đã không bỏ tôi lại." },
+    { "type": "text", "id": "message_sample_2", "label": "Sample message 2", "default": "Cảm ơn vì đã là điểm tựa của tôi." },
+    { "type": "text", "id": "message_sample_3", "label": "Sample message 3", "default": "Đôi cánh này, để mình cùng đi tiếp." },
+    { "type": "text", "id": "message_note", "label": "Message note", "default": "Lời nhắn được gửi kèm đơn hàng. Bạn có thể để trống." },
+
+    { "type": "header", "content": "Product labels" },
+    { "type": "text", "id": "text_from", "label": "Price prefix", "default": "Từ" },
+    { "type": "text", "id": "text_add", "label": "Add to cart", "default": "Chọn món này" },
+    { "type": "text", "id": "text_adding", "label": "Adding", "default": "Đang thêm…" },
+    { "type": "text", "id": "text_added", "label": "Added", "default": "Đã thêm vào giỏ" },
+    { "type": "text", "id": "text_error", "label": "Error", "default": "Chưa thêm được, vui lòng thử lại." },
+    { "type": "text", "id": "text_sold_out", "label": "Sold out", "default": "Hết hàng" },
+    { "type": "text", "id": "text_view", "label": "View product link", "default": "Xem chi tiết và size" },
+    { "type": "text", "id": "text_coming", "label": "No product selected", "default": "Sắp ra mắt" },
+
+    { "type": "header", "content": "Details" },
+    { "type": "text", "id": "details_title", "label": "Heading", "default": "Chạm gần" },
+    { "type": "text", "id": "details_text", "label": "Text", "default": "Bạc S925, chế tác thủ công bởi người thợ kim hoàn của HELIOS." },
+
+    { "type": "header", "content": "Delivery & pickup" },
+    { "type": "text", "id": "delivery_title", "label": "Heading", "default": "Quà đến tay đúng lúc" },
+    { "type": "text", "id": "delivery_heading", "label": "Delivery heading", "default": "Giao tận nơi" },
+    { "type": "richtext", "id": "delivery_text", "label": "Delivery text", "info": "Only state cut-off dates confirmed by Store/fulfilment.", "default": "<p>Hạn đặt để kịp nhận trước Giáng sinh được cập nhật theo từng khu vực. Nhẫn có thể đổi size sau khi tặng.</p>" },
+    { "type": "text", "id": "pickup_heading", "label": "Pickup heading", "default": "Nhận tại cửa hàng" },
+    { "type": "richtext", "id": "pickup_text", "label": "Pickup text", "default": "<p>Đặt online, nhận và thử size trực tiếp tại cửa hàng HELIOS.</p>" },
+    { "type": "url", "id": "pickup_link", "label": "Store list link", "default": "/pages/he-thong-cua-hang" },
+    { "type": "text", "id": "pickup_link_label", "label": "Store link label", "default": "Xem cửa hàng gần bạn" },
+    { "type": "text", "id": "pickup_switch_date", "label": "Highlight pickup from (YYYY-MM-DD)", "default": "2026-12-22", "info": "From this date, pickup is shown first." },
+
+    { "type": "header", "content": "FAQ & closing" },
+    { "type": "text", "id": "faq_title", "label": "FAQ heading", "default": "Câu hỏi thường gặp" },
+    { "type": "text", "id": "closing_title", "label": "Closing line", "default": "Trưởng thành để trở thành một điểm tựa." },
+    { "type": "text", "id": "closing_button_label", "label": "Closing button", "default": "Chọn món để trao" }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "limit": 6,
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "title", "label": "Display name (optional)" },
+        { "type": "text", "id": "subtitle", "label": "Vietnamese name" },
+        { "type": "text", "id": "tagline", "label": "Tagline" },
+        { "type": "richtext", "id": "story", "label": "Short story" },
+        { "type": "image_picker", "id": "image", "label": "Main image (optional, else product image)" },
+        { "type": "image_picker", "id": "image_hover", "label": "On-body image (hover)" },
+        { "type": "text", "id": "badge", "label": "Badge" }
+      ]
+    },
+    {
+      "type": "recipient",
+      "name": "Recipient option",
+      "limit": 5,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Người từng đỡ mình qua chặng khó" },
+        { "type": "range", "id": "product_number", "label": "Suggest product number", "min": 1, "max": 6, "step": 1, "default": 1, "info": "Position of the product block in the list." },
+        { "type": "text", "id": "hint", "label": "Hint" }
+      ]
+    },
+    {
+      "type": "detail",
+      "name": "Detail image",
+      "limit": 4,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "caption", "label": "Caption", "default": "Đôi cánh được vá" },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "FAQ",
+      "limit": 8,
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Nhẫn có đổi size được không?" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Có. HELIOS hỗ trợ đổi size theo chính sách hiện hành.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Vigil Angel landing",
+      "blocks": [
+        { "type": "product" },
+        { "type": "product" },
+        { "type": "product" },
+        { "type": "product" }
+      ]
+    }
+  ]
+}
+{% endschema %}
