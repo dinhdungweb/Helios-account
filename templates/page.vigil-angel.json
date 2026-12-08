@@ -74,15 +74,24 @@
         },
         "detail_wings": {
           "type": "detail",
-          "settings": { "caption": "Đôi cánh được vá", "text": "Không còn nguyên vẹn, nhưng vững hơn ngày hôm qua." }
+          "settings": {
+            "caption": "Đôi cánh được vá",
+            "text": "Không còn nguyên vẹn, nhưng vững hơn ngày hôm qua."
+          }
         },
         "detail_arch": {
           "type": "detail",
-          "settings": { "caption": "Khung cửa vòm", "text": "Nửa đêm, bên khung cửa sổ, người chiến binh lặng lẽ vá cánh." }
+          "settings": {
+            "caption": "Khung cửa vòm",
+            "text": "Nửa đêm, bên khung cửa sổ, người chiến binh lặng lẽ vá cánh."
+          }
         },
         "detail_back": {
           "type": "detail",
-          "settings": { "caption": "Mặt sau 925 HELIOS", "text": "Dấu khắc bạc S925 và biểu tượng HELIOS." }
+          "settings": {
+            "caption": "Mặt sau 925 HELIOS",
+            "text": "Dấu khắc bạc S925 và biểu tượng HELIOS."
+          }
         },
         "faq_size": {
           "type": "faq",
@@ -139,9 +148,12 @@
         "hero_text": "Có những trận chiến chỉ mình anh biết. Cuối năm nay, gửi một đôi cánh cho người đã ở đó.",
         "hero_button_label": "Chọn món để trao",
         "hero_link_label": "Đọc câu chuyện",
-        "pickup_switch_date": "2026-12-22"
+        "pickup_switch_date": "2026-12-22",
+        "hero_alt": "Đôi tay trao mặt dây Vigil Angel"
       }
     }
   },
-  "order": ["main"]
+  "order": [
+    "main"
+  ]
 }
