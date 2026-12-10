@@ -248,26 +248,6 @@
       }
     };
   </script>
-  {% comment %} chat gpt pixel {% endcomment %}
-  <script>
-  (function (w, d, s, u) {
-    if (w.oaiq) return;
-    var q = function () {
-      q.q.push(arguments);
-    };
-    q.q = [];
-    w.oaiq = q;
-    var js = d.createElement(s);
-    js.async = true;
-    js.src = u;
-    var f = d.getElementsByTagName(s)[0];
-    f.parentNode.insertBefore(js, f);
-  })(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
-
-  oaiq("init", {
-    pixelId: "9tZHWfrTTsR3TvKv9LxVbG",
-  });
-</script>
 
   {% render 'helios-i18n' %}
 </head>
