@@ -84,6 +84,7 @@
     },
     "rich_text_RmkfTk": {
       "type": "rich-text",
+      "disabled": true,
       "name": "Rich text",
       "settings": {
         "subheading": "",
