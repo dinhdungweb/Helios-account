@@ -24,10 +24,18 @@
       "checkout": "支付",
       "empty": "您的购物车目前是空的。",
       "continue_browsing": "继续购物",
-      "backorder": "商品已预订，到货后将立即发货。"
+      "backorder": "商品已预订，到货后将立即发货。",
+      "title": "购物车",
+      "product": "产品",
+      "price": "价格",
+      "quantity": "数量"
     },
     "label": {
       "note": "向您的订单添加备注"
+    },
+    "terms": {
+      "confirmation": "在继续之前，您必须同意条款和条件。",
+      "agreement_html": "我同意<a href=\"&lt;span%20class='notranslate'&gt;{{%20terms_url%20}}&lt;/span&gt;\" target=\"_blank\"> 条款和退款政策 </a>"
     }
   },
   "collections": {
@@ -299,5 +307,169 @@
     "something_went_wrong_please_try_again_later_html": "<p>发生错误，请重试！</p>",
     "no_redemption_history_yet_1f218a_html": "<tr><td colspan=\"4\" class=\"empty-cell\">暂无兑换记录</td></tr>",
     "unable_to_load_history_html": "<tr><td colspan=\"4\" class=\"empty-cell\">无法加载历史记录</td></tr>"
+  },
+  "general": {
+    "404": {
+      "title": "404 页面不存在",
+      "link": "继续购物"
+    },
+    "search": {
+      "page_placeholder": "点击搜索",
+      "input_label": "搜索",
+      "search_button": "搜索",
+      "title": "搜索",
+      "submit": "搜索",
+      "sort_title": "分类",
+      "filtering": {
+        "mobile_close": "关闭过滤器",
+        "mobile_reveal": "筛选器",
+        "show_results": "显示结果",
+        "show_results_singular": "显示少数结果",
+        "clear_all": "删除所有"
+      },
+      "no_results_title": "暂无搜索结果"
+    },
+    "accessibility_labels": {
+      "previous": "前",
+      "next": "继续",
+      "close": "关闭",
+      "load_more": "加载更多"
+    },
+    "meta": {
+      "page": "第 {{ page }} 页"
+    },
+    "lightbox": {
+      "previous": "前",
+      "next": "继续",
+      "close": "关闭"
+    },
+    "signup": {
+      "email_label": "您的电子邮件",
+      "subscribe": "注册"
+    },
+    "social": {
+      "share_on_facebook": "分享到 Facebook",
+      "share_on_twitter": "在 Twitter 上分享",
+      "share_heading": "分享",
+      "share_on_pinterest": "置顶"
+    },
+    "newsletter": {
+      "success": "感谢您的注册！"
+    },
+    "popup_section": {
+      "success": "感谢您的注册！",
+      "email_placeholder": "输入您的电子邮件地址",
+      "submit": "注册"
+    },
+    "country": {
+      "dropdown_label": "货币"
+    },
+    "language": {
+      "dropdown_label": "语言"
+    }
+  },
+  "onboarding": {
+    "product": {
+      "title": "精选产品",
+      "vendor": "供应商",
+      "product_title": "产品标题"
+    },
+    "blog": {
+      "empty": "您还没有任何文章！写完文章后，它将显示在这里。"
+    },
+    "article": {
+      "author": "作者姓名",
+      "title": "您的文章标题",
+      "excerpt": "您可以利用博客发布新产品上市信息、实用技巧，或与其他想要与客户分享的消息。"
+    },
+    "collection": {
+      "title": "馆藏"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "加入购物车",
+      "view_in_space": "在您的空间中查看",
+      "reviews_link": {
+        "one": "评论",
+        "other": "评论"
+      },
+      "description": "描述",
+      "sku": "SKU：",
+      "size_chart": "尺码测量指南",
+      "selector_label": "选择",
+      "quantity": "数量",
+      "preorder": "预购",
+      "view_details": "查看产品详情",
+      "adding_to_cart": "正在添加",
+      "added_to_cart": "已添加到购物车",
+      "popup_was_added": "已添加到您的购物车中",
+      "popup_checkout": "支付",
+      "popup_continue_shopping": "继续购物",
+      "backorder": "可预订，补货后将立即发货。",
+      "sale": "打折",
+      "reviews_tab": "评论"
+    },
+    "general": {
+      "include_taxes": "含税。",
+      "shipping_policy_html": "<a href=\"&lt;span%20class='notranslate'&gt;{{%20link%20}}&lt;/span&gt;\">运费</a>将在结账时计算。"
+    },
+    "labels": {
+      "only_x_left": "{{ quantity }} 件库存",
+      "low_stock": "还剩一点",
+      "in_stock": "有货",
+      "sold_out": "缺货",
+      "new_in": "新"
+    },
+    "quick_buy": {
+      "read_more": "查看更多"
+    },
+    "variant": {
+      "non_existent": "不可用",
+      "out_of_stock": "缺货",
+      "no_stock": "缺货"
+    },
+    "listing": {
+      "loading": "加载中...",
+      "quick_view": "快速添加",
+      "buy_now": "立即购买",
+      "from": "从",
+      "sold_out": "缺货"
+    }
+  },
+  "homepage": {
+    "onboarding": {
+      "product_type": "产品类型",
+      "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+    }
+  },
+  "layout": {
+    "navigation": {
+      "back": "返回",
+      "home": "首页",
+      "cart": "购物车"
+    },
+    "cart_summary": {
+      "cart": "查看购物车"
+    },
+    "footer": {
+      "navigation_aria_label": "次级导航"
+    },
+    "signup": {
+      "post_success": "感谢您的注册！",
+      "placeholder": "您的电子邮件",
+      "input_label": "电子邮件",
+      "submit": "注册"
+    },
+    "header": {
+      "menu": "菜单",
+      "search": "搜索",
+      "close_mobile_nav_aria_label": "关闭导航",
+      "menu_aria_label": "主要"
+    },
+    "customer": {
+      "account": "注册 / 登录",
+      "log_out": "退出登录"
+    }
   }
 }
