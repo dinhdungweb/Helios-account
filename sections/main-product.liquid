@@ -17,7 +17,7 @@
   assign show_app_blocks_in_quickbuy = false
   assign inventory_indicator_scale = 20
 
-  if product.template_suffix contains 'preorder'
+  if product.template_suffix contains 'preorder' or product.template_suffix == 'mema-circle-ring' or product.template_suffix == 'mema-blue-earring' or product.template_suffix == 'mema-icon-earring'
     assign is_preorder_product = true
   else
     assign is_preorder_product = false
