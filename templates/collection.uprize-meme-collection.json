@@ -159,6 +159,18 @@
     "mema_set_selector_BjEbTJ": {
       "type": "mema-set-selector",
       "blocks": {
+        "set_mWJzzt": {
+          "type": "set",
+          "settings": {
+            "title": "[PRE-ORDER] MEMA UPRIZE EDITION",
+            "subtitle": "<p>Một trong các sản phẩm:&nbsp;<br/>- MEMA Circle Ring<br/>- MEMA Blue Earring<br/>- MEMA Icon Earring</p>",
+            "details": "1 Minibook Love · 2 Love Notes\n2 Individual Cards",
+            "image_desktop": "shopify://shop_images/MEMA-DETAILPRODUCTINFO.png",
+            "image_mobile": "shopify://shop_images/MEMA-DETAILPRODUCTINFO.png",
+            "link_label": "",
+            "link": ""
+          }
+        },
         "set_fJtcip": {
           "type": "set",
           "settings": {
@@ -205,6 +217,7 @@
         }
       },
       "block_order": [
+        "set_mWJzzt",
         "set_fJtcip",
         "set_cNbBQG",
         "set_U6ED4P",
