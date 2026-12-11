@@ -159,5 +159,45 @@
       "return_to_store": "返回商店",
       "guest_title": "继续使用访客账户"
     }
+  },
+  "helios": {
+    "the_new_playground_opposite_98_le_lai_pham_ngu_lao_ward_district": "The New Playground，位于勒来街98号对面，范五老坊，第一郡，胡志明市。",
+    "open_monday_sunday_09_30_21_30": "营业时间：周一至周日，09:30 - 21:30",
+    "no_longer_available": "停止销售",
+    "not_for_sale": "不卖",
+    "the_vietnamese_soul_in_water_puppetry": "越南水傀儡艺术中的民族灵魂",
+    "untold_stories": "尚未讲述的维度",
+    "water_puppetry_brings_a_magical_world_to_life_on_water_preservin": "水傀儡表演艺术在水面上开启了奇幻的艺术世界，传承着数世纪以来越南文化的精华。在这些以水上木偶为讲述者的演出中，观众得以沉浸在充满色彩与生机的古老故事世界里。",
+    "water_puppets_bring_joy_to_every_performance_but_beneath_the_mys": "水傀儡——民间艺术的使者——在每一场演出中总能带来令人满足、愉悦的时刻。然而，在迷离虚幻的水底深处，这只傀儡究竟是真正映照出自然的美好，还是仅仅凭借巧妙的操控才显得完美无瑕？",
+    "huyen_a_small_piece_with": "玄 - 蕴藏于微中的巧思",
+    "a_big_story": "宏大故事",
+    "inspired_by_traditional_water_puppetry_helios_created_huyen_a_sp": "Helios从民间水上木偶艺术中汲取灵感，精心创作并打造出“Huyễn”——专为2024年万圣节推出的特别产品。",
+    "huyen_depicts_two_faces_of_a_puppet_one_intact_one_cracked_mirro": "幻刻画出了木偶的双面形象——一面完整，一面破碎，映照出每个人内心的矛盾。由此，这枚戒指引发了对人生深刻哲理的思考：每个人都同时拥有善与恶这两个对立的自我。",
+    "through_an_enchanted_mirror_good_and_evil_depend_on_your_perspec": "透过那面虚幻的镜子，善与恶、积极与消极，都取决于你的看法。从水井中伸出的手，象征着自我的一部分正在觉醒，同时也寓意着两种极端之间的平衡。透过个人的棱镜，一切都会按照你的认知而发展——所有的结果，都由你自己选择。",
+    "everything_has_another_side_the_same_energy_can_turn_against_us": "凡事都有两面性。有时，正是那股力量，也会反噬并击垮他们。过度的自信和感性的思维，可能会导致不考虑后果的行动。",
+    "through_the_te_thien_collection_helios_and_artist_tong_tat_tue_o": "通过齐天系列，Helios与创作者宋子慧希望为“叛逆”带来全新视角。\n              从齐天大圣孙悟空与哪吒的巅峰大战，到系列中的每一件作品，都在讲述关于成长的故事——那些曾经或正在叛逆的男人。",
+    "rebellion_can_lead_to_achievements_or_consequences_both_offer_es": "叛逆既可能带来成就，也可能是酿成后果的祸根。\n              归根结底，这些都是成长与成熟的重要一课。",
+    "without_daring_to_rebel_could_we_ever_create_a_life_changing_exp": "如果不敢叛逆，又怎能创造出足以铭记一生的体验？",
+    "in_nature_snakes_hide_and_move_silently_when_the_moment_comes_th": "在自然界中，蛇静静地潜伏着，移动时悄无声息。然而，时机成熟时，它们会以惊人的速度和精准度攻击猎物。在流传的轶闻中，蛇依然被描述成一种神秘、虚幻、真假难辨的生物。",
+    "in_chapter_two_of_the_te_thien_collection_with_artist_tong_tat_t": "作为“齐天”系列中的第二章，Helios与作者宋子慧合作，希望为蛇这一生物提供更深层次的视角。正是基于蛇的虚幻之美与这种爬行动物的本能，蛇精角色“长昊”应运而生。",
+    "snakes_are_patient_and_quiet_yet_know_exactly_when_to_act_at_tha": "蛇类如此，它们耐心、沉默，却始终清楚何时该行动。到那时，它们便会爆发强烈的本能。",
+    "likewise_hidden_strength_is_not_always_visible_it_emerges_sudden": "同样，潜藏的力量并非随时都会显现。它会突然爆发，一旦意志经过充分淬炼。",
+    "buy_now": "立即购买",
+    "in_weeks": "在 {{ count }} 周内",
+    "lookup_appointments": "查询预约日程",
+    "magazine_page": "杂志页面 {{ page }}",
+    "discount_applied": "折扣码 {{ code }} 已应用！",
+    "discount_failed": "无法使用折扣码 {{ code }}。",
+    "tier_progress_html": "再消费 <strong>{{ amount }} 越南盾即可升级至 <strong>{{ tier }}</strong> 等级</strong>",
+    "tier_progress_currency_html": "还需消费 <strong>{{ amount }} VND 即可升级至 <strong>{{ tier }}</strong> 等级。</strong>",
+    "benefits_for_tier_title": "{{ tier }}等级权益",
+    "signed_in_as": "您已使用账号 {{ email }}登录。",
+    "gift_card_minimum_html": "您需要至少<strong>50,000积分</strong>才能兑换礼品卡。",
+    "cart_items": {
+      "one": "{{ count }} 个产品",
+      "other": "{{ count }} 个产品"
+    },
+    "crafts_international": "近年来，越南的手工艺品行业已开始进军海外市场。然而，与同行业的国际品牌相比，越南品牌的竞争力仍然较低。",
+    "crafts_design": "这一现状源于诸多原因，其中最值得关注的是对款式设计环节的投入不足。尤其是对国外品牌的抄袭与模仿，更是在浪费越南手工艺品行业的真实价值与创新潜力。"
   }
 }
