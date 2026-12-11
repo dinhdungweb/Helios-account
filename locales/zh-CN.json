@@ -1,0 +1,163 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "cart": {
+    "general": {
+      "total": "总计",
+      "decrease": "减少",
+      "increase": "增加",
+      "remove": "删掉",
+      "update": "更新购物车",
+      "continue": "继续购物",
+      "subtotal": "总分",
+      "taxes_included_and_shipping_policy_html": "已含税。<a href=\"&lt;span%20class='notranslate'&gt;{{%20link%20}}&lt;/span&gt;\"> 运费 </a>将在结账时计算。",
+      "taxes_included_but_shipping_at_checkout": "已包含税费，运费将在结账时计算",
+      "taxes_and_shipping_policy_at_checkout_html": "税费和<a href=\"&lt;span%20class='notranslate'&gt;{{%20link%20}}&lt;/span&gt;\">运费</a>将在结账时计算",
+      "taxes_and_shipping_at_checkout": "税费和运费将在结账时计算",
+      "checkout": "支付",
+      "empty": "您的购物车目前是空的。",
+      "continue_browsing": "继续购物",
+      "backorder": "商品已预订，到货后将立即发货。"
+    },
+    "label": {
+      "note": "向您的订单添加备注"
+    }
+  },
+  "collections": {
+    "general": {
+      "infinite_scroll_no_more": "暂无结果",
+      "view_all": "查看全部",
+      "view": "查看更多"
+    },
+    "filtering": {
+      "mobile_close": "关闭过滤器",
+      "mobile_reveal": "筛选器",
+      "show_results": "显示 [x] 件产品",
+      "show_results_singular": "显示 [x] 件产品",
+      "all": "全部"
+    },
+    "price_range": {
+      "min_label": "从",
+      "max_label": "到"
+    },
+    "sorting": {
+      "title": "过滤方式"
+    }
+  },
+  "faq": {
+    "view_all": "查看全部"
+  },
+  "blogs": {
+    "general": {
+      "view_all": "查看全部"
+    },
+    "article": {
+      "read_more": "阅读更多",
+      "back_to_blog_html": "返回 {{ blog }}",
+      "older_post": "较旧的帖子",
+      "newer_post": "较新的文章"
+    },
+    "comments": {
+      "title": "评论",
+      "success": "您的评论已成功发布，谢谢！",
+      "form_title": "发表评论",
+      "name": "姓名",
+      "email": "电子邮件",
+      "message": "评论",
+      "post": "登"
+    },
+    "filtering": {
+      "filter": "过滤器",
+      "all": "所有"
+    },
+    "pagination": {
+      "older_articles": "较旧的文章",
+      "newer_articles": "较新的文章"
+    }
+  },
+  "contact": {
+    "form": {
+      "post_success": "感谢您联系我们。我们会尽快与您联系。",
+      "post_error": "抱歉，我们无法发送您的请求。请修正以下错误后重试：",
+      "message": "内容",
+      "name": "姓名",
+      "email": "电子邮件",
+      "send": "发送"
+    }
+  },
+  "storefront_password": {
+    "login": {
+      "link": "使用密码登录",
+      "label": "使用密码登录商店：",
+      "button": "登录",
+      "admin_link_html": "您是店主吗？<a href=\"/admin\">登录</a>"
+    }
+  },
+  "customer": {
+    "general": {
+      "return": "返回商店"
+    },
+    "account": {
+      "title": "我的账户",
+      "view_addresses": "查看地址",
+      "return": "返回账户详情"
+    },
+    "orders": {
+      "order_number": "订单",
+      "date": "日",
+      "payment_status": "付款状态",
+      "fulfillment_status": "完成状态",
+      "total": "总计",
+      "none": "您还没有任何订单。",
+      "title": "订单"
+    },
+    "activate_account": {
+      "title": "激活账户",
+      "subtext": "创建密码以激活账户",
+      "password": "密码",
+      "password_confirm": "确认密码",
+      "submit": "激活账户",
+      "cancel": "拒绝邀请"
+    },
+    "addresses": {
+      "title": "您的地址",
+      "add_new": "添加新地址",
+      "first_name": "他们",
+      "last_name": "姓名",
+      "company": "公司",
+      "address1": "地址 1",
+      "address2": "地址2",
+      "city": "城市",
+      "country": "国家",
+      "province": "省",
+      "zip": "邮政编码",
+      "phone": "电话号码",
+      "set_default": "设为默认地址",
+      "add": "添加地址",
+      "cancel": "取消",
+      "default": "默认",
+      "edit": "修改",
+      "delete_confirm": "您确定要删除此地址吗？",
+      "delete": "删除",
+      "edit_address": "修改地址",
+      "update": "更新地址"
+    },
+    "login": {
+      "title": "登录",
+      "email": "电子邮件",
+      "password": "密码",
+      "forgot_password": "忘记密码？",
+      "sign_in": "登录",
+      "register": "创建账户",
+      "return_to_store": "返回商店",
+      "guest_title": "继续使用访客账户"
+    }
+  }
+}
