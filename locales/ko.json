@@ -114,7 +114,8 @@
       "popup_continue_shopping": "쇼핑 계속하기",
       "backorder": "사전 주문하였으며, 재입고되는 대로 배송됩니다.",
       "sale": "할인",
-      "reviews_tab": "평가하다"
+      "reviews_tab": "평가하다",
+      "sku": "SKU:"
     },
     "general": {
       "include_taxes": "세금 포함.",
