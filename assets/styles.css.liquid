@@ -11462,6 +11462,32 @@ gift-card-recipient ::placeholder {
     flex-wrap: nowrap;
   }
 }
+@media (min-width: 768px) {
+  .section-footer .section-footer__row--blocks[data-num-blocks="5"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow-wrap: anywhere;
+  }
+  .section-footer__row--blocks[data-num-blocks="5"] .no-wrap {
+    white-space: normal;
+  }
+  .section-footer__row--blocks[data-num-blocks="5"] .section-footer__title {
+    text-wrap: balance;
+  }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  .section-footer__row--blocks[data-num-blocks="5"] .section-footer__row__col:first-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 992px) {
+  .section-footer .section-footer__row--blocks[data-num-blocks="5"] {
+    grid-template-columns: 1.6fr repeat(4, 1fr);
+  }
+  .section-footer__row--blocks[data-num-blocks="5"] .section-footer__row__col {
+    padding-inline: clamp(10px, 1.25vw, 20px);
+  }
+}
 .section-footer .section-footer__row__col {
   flex: 0 1 100%;
   padding: 10px 0;

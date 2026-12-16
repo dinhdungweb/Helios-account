@@ -349,7 +349,7 @@
               "image_width": 155,
               "bct-url": "http://online.gov.vn/Home/WebDetails/140048",
               "title": "KẾT NỐI VỚI CHÚNG TÔI",
-              "text": "<p>HELIOS là thương hiệu trang sức bạc thủ công cho nam, tạo nên những dấu ấn mang tính biểu tượng của bản lĩnh và hành trình trưởng thành, dành cho những người đàn ông dám lựa chọn, dám giữ lấy khác biệt và sống tự do theo cách của mình. Mỗi chế tác mang một tinh thần riêng, được hoàn thiện bằng tay bởi nghệ nhân Việt.</p><p>Hotline hỗ trợ:&nbsp;</p><p>- Hà Nội: 039.327.8668</p><p>- Hồ Chí Minh: 0794.302.899</p><p>Phản Ánh Chất Lượng Dịch Vụ : 0981.956.116</p><p>Email: support@helios.vn</p>",
+              "text": "<p>HELIOS là thương hiệu trang sức bạc thủ công cho nam, tạo nên những dấu ấn mang tính biểu tượng của bản lĩnh và hành trình trưởng thành, dành cho những người đàn ông dám lựa chọn, dám giữ lấy khác biệt và sống tự do theo cách của mình. Mỗi chế tác mang một tinh thần riêng, được hoàn thiện bằng tay bởi nghệ nhân Việt.</p>",
               "show_social_icons": true,
               "enable_follow_on_shop": false
             }
@@ -374,13 +374,23 @@
               "title": "DÀNH CHO KHÁCH HÀNG",
               "menu": "menu-chan-trang-3"
             }
+          },
+          "text_contact": {
+            "type": "text",
+            "settings": {
+              "title": "LIÊN HỆ",
+              "text": "<p>Hotline hỗ trợ</p><p>Hà Nội: <a href=\"tel:0393278668\">039.327.8668</a></p><p>Hồ Chí Minh: <a href=\"tel:0794302899\">0794.302.899</a></p><p>Phản ánh chất lượng dịch vụ: <a href=\"tel:0981956116\">0981.956.116</a></p><p>Email: <a href=\"mailto:support@helios.vn\">support@helios.vn</a></p>",
+              "show_social_icons": false,
+              "enable_follow_on_shop": false
+            }
           }
         },
         "block_order": [
           "1599643458732",
           "1599643486667",
           "1599643512956",
-          "0e6cc1c0-857c-46ce-a06b-ebd10615e90f"
+          "0e6cc1c0-857c-46ce-a06b-ebd10615e90f",
+          "text_contact"
         ],
         "custom_css": [],
         "settings": {
