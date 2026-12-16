@@ -1,0 +1,365 @@
+{{ 'collaboration.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'collaboration.js' | asset_url }}" defer></script>
+{%- liquid
+  assign copy = section.settings
+  assign form_id = 'Proposal-' | append: section.id
+  assign project_link = copy.projects_url | default: blogs.collab.url
+  assign partner_link = copy.partner_url | default: pages['helios-partnership'].url
+-%}
+<helios-collaboration class="collab">
+  <div class="collab__hero">
+    <picture>
+      {% if copy.hero_mobile != blank %}
+        <source media="(max-width: 767px)" srcset="{{ copy.hero_mobile | image_url: width: 750 }} 750w, {{ copy.hero_mobile | image_url: width: 1200 }} 1200w" sizes="100vw">
+      {% endif %}
+      {% if copy.hero != blank %}
+        {{ copy.hero | image_url: width: 2560 | image_tag: widths: '750, 1100, 1500, 1920, 2560', sizes: '100vw', loading: 'eager', fetchpriority: 'high' }}
+      {% else %}
+        <img src="{{ 'collaboration-hero.jpg' | asset_url }}" width="1774" height="887" fetchpriority="high" alt="">
+      {% endif %}
+    </picture>
+    <div class="collab__intro">
+      <h1>{% render 'collaboration-copy', key: 'title', override: copy.title %}</h1>
+      <p>{% render 'collaboration-copy', key: 'subtitle', override: copy.subtitle %}</p>
+      <a class="collab__button" href="#{{ form_id }}">{% render 'collaboration-copy', key: 'cta', override: copy.cta %}</a>
+    </div>
+  </div>
+
+  <div class="collab__choices" style="--types-image: url('{{ 'collaboration-types.jpg' | asset_url }}')">
+    <h2>{% render 'collaboration-copy', key: 'options', override: copy.options %}</h2>
+    <div class="collab__grid">
+      {%- for block in section.blocks -%}
+        {%- assign choice = block.settings -%}
+        <a href="#{{ form_id }}" class="collab__choice" data-choice="{{ block.id }}" {{ block.shopify_attributes }}>
+          <span class="collab__photo">
+            {% if choice.image != blank %}
+              {{ choice.image | image_url: width: 1200 | image_tag: widths: '240, 400, 640, 900, 1200', sizes: '(max-width: 767px) 46vw, 31vw', loading: 'lazy', alt: '' }}
+            {% else %}
+              <span class="collab__default collab__default--{{ choice.kind }}"></span>
+            {% endif %}
+          </span>
+          {% render 'collaboration-copy', key: choice.kind, override: choice.title %}
+        </a>
+      {%- endfor -%}
+    </div>
+    <a class="collab__projects" href="{{ project_link | escape }}">
+      {% if copy.projects_image != blank %}
+        {{ copy.projects_image | image_url: width: 1920 | image_tag: widths: '480, 900, 1300, 1920', sizes: '65vw', loading: 'lazy', alt: '' }}
+      {% endif %}
+      <span>{% render 'collaboration-copy', key: 'projects', override: copy.projects %}</span>
+    </a>
+  </div>
+
+  <div class="collab__proposal" id="{{ form_id }}" tabindex="-1">
+    <div>
+      <h2>{% render 'collaboration-copy', key: 'form_title', override: copy.form_title %}</h2>
+      <p>{% render 'collaboration-copy', key: 'intro', override: copy.intro %}</p>
+    </div>
+    <form action="{{ copy.form_action_url | escape }}" method="post" class="collab__form">
+      <label>
+        <span>{% render 'collaboration-copy', key: 'name', override: copy.name %}</span>
+        <input type="text" name="{{ copy.form_action_entry1 | escape }}" autocomplete="name" required>
+      </label>
+      <label>
+        <span>{% render 'collaboration-copy', key: 'email', override: copy.email %}</span>
+        <input type="email" name="{{ copy.form_action_entry3 | escape }}" autocomplete="email" required>
+      </label>
+      <label>
+        <span>{% render 'collaboration-copy', key: 'phone', override: copy.phone %}</span>
+        <input type="tel" name="{{ copy.form_action_entry2 | escape }}" autocomplete="tel" required>
+      </label>
+      <label data-note>
+        <span>{% render 'collaboration-copy', key: 'country', override: copy.country %}</span>
+        <select class="noreplace" data-country autocomplete="country-name" required>
+          <option value=""></option>
+          {{ all_country_option_tags }}
+        </select>
+      </label>
+      <label class="collab__wide" data-note>
+        <span>{% render 'collaboration-copy', key: 'type', override: copy.type %}</span>
+        <select class="noreplace" data-type required>
+          <option value=""></option>
+          {% for block in section.blocks %}
+            {%- assign choice = block.settings -%}
+            {%- assign question_key = choice.kind | append: '_question' -%}
+            <option value="{{ block.id }}" data-kind="{{ choice.kind }}" data-question="{% render 'collaboration-copy', key: question_key, override: choice.question %}">
+              {%- render 'collaboration-copy', key: choice.kind, override: choice.title -%}
+            </option>
+          {% endfor %}
+        </select>
+      </label>
+      <label class="collab__wide">
+        <span>{% render 'collaboration-copy', key: 'profile', override: copy.profile %}</span>
+        <input type="text" name="{{ copy.form_action_entry4 | escape }}">
+      </label>
+      <label class="collab__wide" data-note>
+        <span>{% render 'collaboration-copy', key: 'idea', override: copy.idea %}</span>
+        <textarea name="{{ copy.form_action_entry5 | escape }}" rows="3" required></textarea>
+      </label>
+      <label class="collab__wide" data-note>
+        <span>{% render 'collaboration-copy', key: 'timeline', override: copy.timeline %}</span>
+        <input type="text">
+      </label>
+      <label class="collab__wide" data-note data-followup hidden>
+        <span aria-live="polite"></span>
+        <input type="text" disabled>
+      </label>
+      {% assign dates = 'arrival,departure' | split: ',' %}
+      {% for field in dates %}
+        <label data-note data-visit hidden>
+          <span>{% render 'collaboration-copy', key: field, override: copy[field] %}</span>
+          <input type="date" data-{{ field }} disabled>
+        </label>
+      {% endfor %}
+      <button type="submit" class="collab__button">{% render 'collaboration-copy', key: 'submit', override: copy.submit %}</button>
+    </form>
+  </div>
+  <div class="collab__partner">
+    <span>{% render 'collaboration-copy', key: 'partner_prompt', override: copy.partner_prompt %}</span>
+    <a href="{{ partner_link | escape }}">{% render 'collaboration-copy', key: 'partner', override: copy.partner %}</a>
+  </div>
+</helios-collaboration>
+
+{% schema %}
+{
+  "name": "Cơ hội hợp tác",
+  "tag": "section",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Để trống các ô chữ để dùng bản dịch mặc định của theme. Khi thay nội dung, hãy dịch nội dung mới trong Translate & Adapt."
+    },
+    {
+      "type": "header",
+      "content": "Ảnh bìa"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero",
+      "label": "Ảnh ngang"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_mobile",
+      "label": "Ảnh riêng cho điện thoại"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Tiêu đề"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Dòng giới thiệu"
+    },
+    {
+      "type": "text",
+      "id": "cta",
+      "label": "Nút mở biểu mẫu"
+    },
+    {
+      "type": "text",
+      "id": "options",
+      "label": "Tiêu đề các hình thức hợp tác"
+    },
+    {
+      "type": "header",
+      "content": "Dự án đã thực hiện"
+    },
+    {
+      "type": "image_picker",
+      "id": "projects_image",
+      "label": "Ảnh dự án"
+    },
+    {
+      "type": "text",
+      "id": "projects",
+      "label": "Tên liên kết dự án"
+    },
+    {
+      "type": "url",
+      "id": "projects_url",
+      "label": "Liên kết dự án"
+    },
+    {
+      "type": "header",
+      "content": "Đề xuất"
+    },
+    {
+      "type": "text",
+      "id": "form_title",
+      "label": "Tiêu đề biểu mẫu"
+    },
+    {
+      "type": "text",
+      "id": "intro",
+      "label": "Hướng dẫn"
+    },
+    {
+      "type": "text",
+      "id": "name",
+      "label": "Tên của bạn / Tổ chức"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Số điện thoại"
+    },
+    {
+      "type": "text",
+      "id": "country",
+      "label": "Quốc gia"
+    },
+    {
+      "type": "text",
+      "id": "type",
+      "label": "Hình thức hợp tác"
+    },
+    {
+      "type": "text",
+      "id": "profile",
+      "label": "Website / Mạng xã hội"
+    },
+    {
+      "type": "text",
+      "id": "idea",
+      "label": "Ý tưởng của bạn"
+    },
+    {
+      "type": "text",
+      "id": "timeline",
+      "label": "Thời gian dự kiến"
+    },
+    {
+      "type": "text",
+      "id": "arrival",
+      "label": "Ngày đến Việt Nam"
+    },
+    {
+      "type": "text",
+      "id": "departure",
+      "label": "Ngày rời Việt Nam"
+    },
+    {
+      "type": "text",
+      "id": "submit",
+      "label": "Gửi đề xuất"
+    },
+    {
+      "type": "header",
+      "content": "Đối tác kinh doanh"
+    },
+    {
+      "type": "text",
+      "id": "partner_prompt",
+      "label": "Câu hỏi"
+    },
+    {
+      "type": "text",
+      "id": "partner",
+      "label": "Tên liên kết đối tác"
+    },
+    {
+      "type": "url",
+      "id": "partner_url",
+      "label": "Liên kết đối tác"
+    },
+    {
+      "type": "header",
+      "content": "Google Forms"
+    },
+    {
+      "type": "url",
+      "id": "form_action_url",
+      "label": "Đường dẫn gửi biểu mẫu"
+    },
+    {
+      "type": "text",
+      "id": "form_action_entry1",
+      "label": "ID trường Họ tên"
+    },
+    {
+      "type": "text",
+      "id": "form_action_entry2",
+      "label": "ID trường Điện thoại"
+    },
+    {
+      "type": "text",
+      "id": "form_action_entry3",
+      "label": "ID trường Email"
+    },
+    {
+      "type": "text",
+      "id": "form_action_entry4",
+      "label": "ID trường Link dự án"
+    },
+    {
+      "type": "text",
+      "id": "form_action_entry5",
+      "label": "ID trường Ghi chú"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "choice",
+      "name": "Hình thức hợp tác",
+      "settings": [
+        {
+          "type": "select",
+          "id": "kind",
+          "label": "Loại hợp tác",
+          "options": [
+            {
+              "value": "content",
+              "label": "Sáng tạo nội dung"
+            },
+            {
+              "value": "music",
+              "label": "Âm nhạc & Nghệ thuật"
+            },
+            {
+              "value": "loan",
+              "label": "Mượn trang sức"
+            },
+            {
+              "value": "product",
+              "label": "Đồng sáng tạo sản phẩm"
+            },
+            {
+              "value": "event",
+              "label": "Sự kiện & Cộng đồng"
+            },
+            {
+              "value": "travel",
+              "label": "Trải nghiệm tại Việt Nam"
+            }
+          ],
+          "default": "content"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Ảnh minh họa"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Tên hiển thị"
+        },
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Câu hỏi bổ sung"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,11 @@
+{% doc %}
+  Renders a section override or the theme's localized copy, escaped for HTML.
+  @param {string} key - Translation key under collaboration.
+  @param {string} [override] - Merchant-provided translation.
+{% enddoc %}
+{%- if override != blank -%}
+  {{- override | escape -}}
+{%- else -%}
+  {%- assign translation_key = 'collaboration.' | append: key -%}
+  {{- translation_key | t | escape -}}
+{%- endif -%}

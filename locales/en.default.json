@@ -8,6 +8,40 @@
  * ------------------------------------------------------------
  */
 {
+  "collaboration": {
+    "title": "Let's leave a mark together.",
+    "subtitle": "We tell our story through silver. How do you tell yours?",
+    "cta": "Pitch Your Idea",
+    "options": "How would you like to collaborate?",
+    "projects": "Explore Our Collaborations",
+    "form_title": "Pitch Your Idea",
+    "intro": "Tell us about your idea and what you need from HELIOS.",
+    "name": "Name / Organization",
+    "email": "Email",
+    "phone": "Phone Number",
+    "country": "Country",
+    "type": "Collaboration Type",
+    "profile": "Website / Social Profile",
+    "idea": "Your Idea",
+    "timeline": "Project Timeline",
+    "arrival": "Arrival in Vietnam",
+    "departure": "Departure from Vietnam",
+    "submit": "Submit Proposal",
+    "partner_prompt": "Interested in selling HELIOS products?",
+    "partner": "Become a Business Partner",
+    "content": "Content Creation",
+    "music": "Music & Art",
+    "loan": "Jewelry Loans",
+    "product": "Product Collaborations",
+    "event": "Events & Communities",
+    "travel": "Discover Vietnam",
+    "content_question": "Which channels and formats will you use?",
+    "music_question": "Which project would feature HELIOS jewelry?",
+    "loan_question": "Which pieces would you like to borrow and for how long?",
+    "product_question": "What would you like to design with HELIOS?",
+    "event_question": "Where will the event take place and how many people do you expect?",
+    "travel_question": "Which cities do you plan to visit in Vietnam?"
+  },
   "date_formats": {
     "month_date_year": "%B %d, %Y",
     "month_date_year_blog": "%d %b '%y"

@@ -8,6 +8,40 @@
  * ------------------------------------------------------------
  */
 {
+  "collaboration": {
+    "title": "Cùng tạo nên một dấu ấn.",
+    "subtitle": "HELIOS kể chuyện bằng bạc. Còn bạn?",
+    "cta": "Gửi đề xuất",
+    "options": "Bạn muốn hợp tác thế nào?",
+    "projects": "Khám phá những dự án hợp tác",
+    "form_title": "Gửi đề xuất",
+    "intro": "Chia sẻ ý tưởng và điều bạn cần từ HELIOS.",
+    "name": "Tên của bạn / Tổ chức",
+    "email": "Email",
+    "phone": "Số điện thoại",
+    "country": "Quốc gia",
+    "type": "Hình thức hợp tác",
+    "profile": "Website / Mạng xã hội",
+    "idea": "Ý tưởng của bạn",
+    "timeline": "Thời gian dự kiến",
+    "arrival": "Ngày đến Việt Nam",
+    "departure": "Ngày rời Việt Nam",
+    "submit": "Gửi đề xuất",
+    "partner_prompt": "Bạn muốn kinh doanh sản phẩm HELIOS?",
+    "partner": "Trở thành đối tác kinh doanh",
+    "content": "Sáng tạo nội dung",
+    "music": "Âm nhạc & Nghệ thuật",
+    "loan": "Mượn trang sức",
+    "product": "Đồng sáng tạo sản phẩm",
+    "event": "Sự kiện & Cộng đồng",
+    "travel": "Trải nghiệm tại Việt Nam",
+    "content_question": "Bạn dự định đăng nội dung trên kênh nào và ở định dạng nào?",
+    "music_question": "Bạn muốn đưa trang sức HELIOS vào tác phẩm nào?",
+    "loan_question": "Bạn muốn mượn mẫu trang sức nào và trong bao lâu?",
+    "product_question": "Bạn muốn cùng HELIOS thiết kế sản phẩm gì?",
+    "event_question": "Sự kiện diễn ra ở đâu và có bao nhiêu người tham dự dự kiến?",
+    "travel_question": "Bạn dự định ghé những thành phố nào tại Việt Nam?"
+  },
   "date_formats": {
     "month_date_year": "",
     "month_date_year_blog": ""
@@ -282,7 +316,6 @@
   "faq": {
     "view_all": "Xem tất cả",
     "search": {
-      "placeholder": "",
       "label": "",
       "no_results": ""
     }
