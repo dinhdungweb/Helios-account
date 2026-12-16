@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -6,37 +15,55 @@
         "content": {
           "type": "choice",
           "settings": {
-            "kind": "content"
+            "kind": "content",
+            "image": "shopify://shop_images/2aOboRJswgtNxmjjHDtHOPh8e73235pQz6n7NW7s.jpg",
+            "title": "",
+            "question": ""
           }
         },
         "music": {
           "type": "choice",
           "settings": {
-            "kind": "music"
+            "kind": "music",
+            "image": "shopify://shop_images/2aOboRJswoj7dfiojscHvGK1TUm4WjAkIjdUT7VA.jpg",
+            "title": "",
+            "question": ""
           }
         },
         "loan": {
           "type": "choice",
           "settings": {
-            "kind": "loan"
+            "kind": "loan",
+            "image": "shopify://shop_images/2aOboRJswtfkSmJNPdJDvQ1NTI0SRZGVS8wz3mBU.jpg",
+            "title": "",
+            "question": ""
           }
         },
         "product": {
           "type": "choice",
           "settings": {
-            "kind": "product"
+            "kind": "product",
+            "image": "shopify://shop_images/2aOboRJswxnlDyEulWTiykAwJC231r3jBnNC44IK.jpg",
+            "title": "",
+            "question": ""
           }
         },
         "event": {
           "type": "choice",
           "settings": {
-            "kind": "event"
+            "kind": "event",
+            "image": "shopify://shop_images/2aOboRJsx4xpTHFPfexr1cJVPgsE2XGzq2oEEBTU.jpg",
+            "title": "",
+            "question": ""
           }
         },
         "travel": {
           "type": "choice",
           "settings": {
-            "kind": "travel"
+            "kind": "travel",
+            "image": "shopify://shop_images/2aOboRJsx9DKrP1MAD4qJKsXnVHbtgYOFO8HIbIG.jpg",
+            "title": "",
+            "question": ""
           }
         }
       },
@@ -49,8 +76,30 @@
         "travel"
       ],
       "settings": {
+        "title": "",
+        "subtitle": "",
+        "cta": "",
+        "options": "",
         "projects_image": "shopify://shop_images/DSC9642_1.jpg",
+        "projects": "",
         "projects_url": "shopify://blogs/collab",
+        "form_background": "#f8f2e9",
+        "form_text_color": "",
+        "form_title": "",
+        "intro": "",
+        "name": "",
+        "email": "",
+        "phone": "",
+        "country": "",
+        "type": "",
+        "profile": "",
+        "idea": "",
+        "timeline": "",
+        "arrival": "",
+        "departure": "",
+        "submit": "",
+        "partner_prompt": "",
+        "partner": "",
         "partner_url": "shopify://pages/helios-partnership",
         "form_action_url": "https://docs.google.com/forms/d/e/1FAIpQLSe7ySrGTYn6fpIU66on9tyWJ11vdqzoIxcR2QxOLbfFfKHJHA/formResponse",
         "form_action_entry1": "entry.720554872",
