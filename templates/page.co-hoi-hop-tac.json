@@ -16,7 +16,7 @@
           "type": "choice",
           "settings": {
             "kind": "content",
-            "image": "shopify://shop_images/2aOboRJswgtNxmjjHDtHOPh8e73235pQz6n7NW7s.jpg",
+            "image": "shopify://shop_images/2aoborjthmzb1htjyoxxd0m63d401nrhh5sgng9q2.jpg",
             "title": "",
             "question": ""
           }
@@ -25,7 +25,7 @@
           "type": "choice",
           "settings": {
             "kind": "music",
-            "image": "shopify://shop_images/2aOboRJswoj7dfiojscHvGK1TUm4WjAkIjdUT7VA.jpg",
+            "image": "shopify://shop_images/2aoborjthnjhhqm0eq5s7iz8xt2ikyxqv6rgmjqg5.jpg",
             "title": "",
             "question": ""
           }
@@ -34,7 +34,7 @@
           "type": "choice",
           "settings": {
             "kind": "loan",
-            "image": "shopify://shop_images/2aOboRJswtfkSmJNPdJDvQ1NTI0SRZGVS8wz3mBU.jpg",
+            "image": "shopify://shop_images/2aoborjthnqu7zfajliv9cvysljm9q2aezupogg04.jpg",
             "title": "",
             "question": ""
           }
@@ -43,7 +43,7 @@
           "type": "choice",
           "settings": {
             "kind": "product",
-            "image": "shopify://shop_images/2aOboRJswxnlDyEulWTiykAwJC231r3jBnNC44IK.jpg",
+            "image": "shopify://shop_images/2aoborjthnamjsfmr04pd5anyzimqxca8lfljbua6.jpg",
             "title": "",
             "question": ""
           }
@@ -52,7 +52,7 @@
           "type": "choice",
           "settings": {
             "kind": "event",
-            "image": "shopify://shop_images/2aOboRJsx4xpTHFPfexr1cJVPgsE2XGzq2oEEBTU.jpg",
+            "image": "shopify://shop_images/2aoborjthmmcamaqungpv9ymwik4e2g7iwq3ebro1.jpg",
             "title": "",
             "question": ""
           }
@@ -61,7 +61,7 @@
           "type": "choice",
           "settings": {
             "kind": "travel",
-            "image": "shopify://shop_images/2aOboRJsx9DKrP1MAD4qJKsXnVHbtgYOFO8HIbIG.jpg",
+            "image": "shopify://shop_images/2aoborjthn5sfayow2owgwyydxe5voaknhidmjp23.jpg",
             "title": "",
             "question": ""
           }
@@ -102,9 +102,7 @@
         "submit": "",
         "partner_prompt": "",
         "partner": "",
-        "partner_url": "shopify://pages/helios-partnership",
-        "recipient_email": "anhnguyentvn@gmail.com",
-        "api_url": "https://helios-tier-pricing-api-h543.vercel.app/api/partnership"
+        "partner_url": "shopify://pages/helios-partnership"
       }
     }
   },
