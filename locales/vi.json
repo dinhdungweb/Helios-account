@@ -27,6 +27,8 @@
     "arrival": "Ngày đến Việt Nam",
     "departure": "Ngày rời Việt Nam",
     "submit": "Gửi đề xuất",
+    "success": "Cảm ơn bạn đã gửi đề xuất hợp tác đến HELIOS.",
+    "error": "Chưa thể gửi đề xuất. Vui lòng kiểm tra thông tin và thử lại.",
     "partner_prompt": "Bạn muốn kinh doanh sản phẩm HELIOS?",
     "partner": "Trở thành đối tác kinh doanh",
     "content": "Sáng tạo nội dung",

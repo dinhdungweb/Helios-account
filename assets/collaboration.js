@@ -43,17 +43,57 @@ if (!customElements.get('helios-collaboration')) {
       arrival.addEventListener('input', updateFields);
       updateFields();
 
-      form.addEventListener('formdata', event => {
-        const lines = [];
-        form.querySelectorAll('[data-note]').forEach(label => {
-          const field = label.control;
-          if (field.disabled || !field.value.trim()) return;
-          const value = field.tagName === 'SELECT' ? field.selectedOptions[0].text : field.value.trim();
-          const title = label.querySelector('span').textContent.trim();
-          lines.push(title + (title.endsWith('?') ? ' ' : ': ') + value);
-        });
-        event.formData.set(form.querySelector('textarea').name, lines.join('\n'));
+      const button = form.querySelector('[type="submit"]');
+      const status = form.querySelector('[data-status]');
+      const config = form.dataset;
+
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (button.disabled || !form.reportValidity()) return;
+
+        const choice = type.selectedOptions[0];
+        const payload = {
+          ...Object.fromEntries(new FormData(form)),
+          collaboration_type: choice.text,
+          collaboration_kind: choice.dataset.kind,
+          question: choice.dataset.question,
+          section_id: config.sectionId,
+          template_file: config.templateFile,
+          locale: config.locale,
+          page_url: window.location.origin + window.location.pathname
+        };
+
+        button.disabled = true;
+        form.setAttribute('aria-busy', 'true');
+        status.hidden = true;
+        try {
+          if (!config.apiUrl) throw new Error('Missing email API');
+          const response = await fetch(config.apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok || (await response.json()).success !== true) {
+            throw new Error('Proposal delivery failed');
+          }
+
+          form.reset();
+          answers.clear();
+          previousType = undefined;
+          updateFields();
+          status.textContent = config.success;
+          status.setAttribute('role', 'status');
+        } catch {
+          status.textContent = config.error;
+          status.setAttribute('role', 'alert');
+        } finally {
+          form.removeAttribute('aria-busy');
+          button.disabled = false;
+          status.hidden = false;
+          status.focus();
+        }
       });
+      button.disabled = false;
     }
   });
 }

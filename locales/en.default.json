@@ -27,6 +27,8 @@
     "arrival": "Arrival in Vietnam",
     "departure": "Departure from Vietnam",
     "submit": "Submit Proposal",
+    "success": "Thank you for sending your collaboration proposal to HELIOS.",
+    "error": "We couldn't send your proposal. Please check your details and try again.",
     "partner_prompt": "Interested in selling HELIOS products?",
     "partner": "Become a Business Partner",
     "content": "Content Creation",

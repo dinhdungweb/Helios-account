@@ -3,6 +3,7 @@
 {%- liquid
   assign copy = section.settings
   assign form_id = 'Proposal-' | append: section.id
+  assign template_file = 'templates/' | append: template.name | append: '.' | append: template.suffix | append: '.json'
   assign form_bg = copy.form_background | default: '#f8f2e9'
   assign black_contrast = form_bg | color_contrast: '#000000'
   assign white_contrast = form_bg | color_contrast: '#ffffff'
@@ -66,27 +67,34 @@
       <h2>{% render 'collaboration-copy', key: 'form_title', override: copy.form_title %}</h2>
       <p>{% render 'collaboration-copy', key: 'intro', override: copy.intro %}</p>
     </div>
-    <form action="{{ copy.form_action_url | escape }}" method="post" class="collab__form">
+    <form class="collab__form" method="post"
+      data-api-url="{{ copy.api_url | escape }}"
+      data-section-id="{{ section.id | escape }}"
+      data-template-file="{{ template_file | escape }}"
+      data-locale="{{ request.locale.iso_code | escape }}"
+      data-success="{% render 'collaboration-copy', key: 'success', override: copy.success_message %}"
+      data-error="{% render 'collaboration-copy', key: 'error', override: copy.error_message %}">
+      <input type="text" name="company_website" tabindex="-1" autocomplete="off" hidden>
       <label>
         <span>{% render 'collaboration-copy', key: 'name', override: copy.name %}</span>
-        <input type="text" name="{{ copy.form_action_entry1 | escape }}" autocomplete="name" required>
+        <input type="text" name="name" autocomplete="name" maxlength="200" required>
       </label>
       <label>
         <span>{% render 'collaboration-copy', key: 'email', override: copy.email %}</span>
-        <input type="email" name="{{ copy.form_action_entry3 | escape }}" autocomplete="email" required>
+        <input type="email" name="email" autocomplete="email" maxlength="254" required>
       </label>
       <label>
         <span>{% render 'collaboration-copy', key: 'phone', override: copy.phone %}</span>
-        <input type="tel" name="{{ copy.form_action_entry2 | escape }}" autocomplete="tel" required>
+        <input type="tel" name="phone" autocomplete="tel" maxlength="50" required>
       </label>
-      <label data-note>
+      <label>
         <span>{% render 'collaboration-copy', key: 'country', override: copy.country %}</span>
-        <select class="noreplace" data-country autocomplete="country-name" required>
+        <select class="noreplace" name="country" data-country autocomplete="country-name" required>
           <option value=""></option>
           {{ all_country_option_tags }}
         </select>
       </label>
-      <label class="collab__wide" data-note>
+      <label class="collab__wide">
         <span>{% render 'collaboration-copy', key: 'type', override: copy.type %}</span>
         <select class="noreplace" data-type required>
           <option value=""></option>
@@ -101,28 +109,29 @@
       </label>
       <label class="collab__wide">
         <span>{% render 'collaboration-copy', key: 'profile', override: copy.profile %}</span>
-        <input type="text" name="{{ copy.form_action_entry4 | escape }}">
+        <input type="text" name="profile" maxlength="1000">
       </label>
-      <label class="collab__wide" data-note>
+      <label class="collab__wide">
         <span>{% render 'collaboration-copy', key: 'idea', override: copy.idea %}</span>
-        <textarea name="{{ copy.form_action_entry5 | escape }}" rows="3" required></textarea>
+        <textarea name="idea" rows="3" maxlength="5000" required></textarea>
       </label>
-      <label class="collab__wide" data-note>
+      <label class="collab__wide">
         <span>{% render 'collaboration-copy', key: 'timeline', override: copy.timeline %}</span>
-        <input type="text">
+        <input type="text" name="timeline" maxlength="500">
       </label>
-      <label class="collab__wide" data-note data-followup hidden>
+      <label class="collab__wide" data-followup hidden>
         <span aria-live="polite"></span>
-        <input type="text" disabled>
+        <input type="text" name="answer" maxlength="3000" disabled>
       </label>
       {% assign dates = 'arrival,departure' | split: ',' %}
       {% for field in dates %}
-        <label data-note data-visit hidden>
+        <label data-visit hidden>
           <span>{% render 'collaboration-copy', key: field, override: copy[field] %}</span>
-          <input type="date" data-{{ field }} disabled>
+          <input type="date" name="{{ field }}" data-{{ field }} disabled>
         </label>
       {% endfor %}
-      <button type="submit" class="collab__button">{% render 'collaboration-copy', key: 'submit', override: copy.submit %}</button>
+      <button type="submit" class="collab__button" disabled>{% render 'collaboration-copy', key: 'submit', override: copy.submit %}</button>
+      <div class="collab__wide" role="status" tabindex="-1" data-status hidden></div>
     </form>
   </div>
   <div class="collab__partner">
@@ -296,37 +305,29 @@
     },
     {
       "type": "header",
-      "content": "Google Forms"
-    },
-    {
-      "type": "url",
-      "id": "form_action_url",
-      "label": "Đường dẫn gửi biểu mẫu"
+      "content": "Gửi đề xuất qua email"
     },
     {
       "type": "text",
-      "id": "form_action_entry1",
-      "label": "ID trường Họ tên"
+      "id": "recipient_email",
+      "label": "Email nhận đề xuất",
+      "info": "Hệ thống sử dụng địa chỉ đã lưu trên giao diện đang xuất bản."
     },
     {
       "type": "text",
-      "id": "form_action_entry2",
-      "label": "ID trường Điện thoại"
+      "id": "api_url",
+      "label": "API gửi email",
+      "default": "https://helios-tier-pricing-api-h543.vercel.app/api/partnership"
     },
     {
       "type": "text",
-      "id": "form_action_entry3",
-      "label": "ID trường Email"
+      "id": "success_message",
+      "label": "Thông báo gửi thành công"
     },
     {
       "type": "text",
-      "id": "form_action_entry4",
-      "label": "ID trường Link dự án"
-    },
-    {
-      "type": "text",
-      "id": "form_action_entry5",
-      "label": "ID trường Ghi chú"
+      "id": "error_message",
+      "label": "Thông báo khi gửi thất bại"
     }
   ],
   "blocks": [

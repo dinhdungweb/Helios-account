@@ -208,6 +208,10 @@
   background-color: var(--proposal-text);
   color: var(--proposal-bg);
 }
+.collab__form .collab__button:disabled {
+  cursor: wait;
+  opacity: .6;
+}
 .collab .collab__button:focus-visible {
   outline-color: #b28436;
 }
