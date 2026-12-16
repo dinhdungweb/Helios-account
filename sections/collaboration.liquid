@@ -3,11 +3,21 @@
 {%- liquid
   assign copy = section.settings
   assign form_id = 'Proposal-' | append: section.id
+  assign form_bg = copy.form_background | default: '#f8f2e9'
+  assign black_contrast = form_bg | color_contrast: '#000000'
+  assign white_contrast = form_bg | color_contrast: '#ffffff'
+  if black_contrast >= white_contrast
+    assign form_scheme = 'light'
+    assign form_text = copy.form_text_color | default: '#080808'
+  else
+    assign form_scheme = 'dark'
+    assign form_text = copy.form_text_color | default: '#ffffff'
+  endif
   assign project_link = copy.projects_url | default: blogs.collab.url
   assign partner_link = copy.partner_url | default: pages['helios-partnership'].url
 -%}
 <helios-collaboration class="collab">
-  <div class="collab__hero">
+  <div class="collab__hero header-overlap-section needs-alt-logo">
     <picture>
       {% if copy.hero_mobile != blank %}
         <source media="(max-width: 767px)" srcset="{{ copy.hero_mobile | image_url: width: 750 }} 750w, {{ copy.hero_mobile | image_url: width: 1200 }} 1200w" sizes="100vw">
@@ -50,7 +60,8 @@
     </a>
   </div>
 
-  <div class="collab__proposal" id="{{ form_id }}" tabindex="-1">
+  <div class="collab__proposal" id="{{ form_id }}" tabindex="-1"
+    style="--proposal-bg: {{ form_bg }}; --proposal-text: {{ form_text }}; color-scheme: {{ form_scheme }};">
     <div>
       <h2>{% render 'collaboration-copy', key: 'form_title', override: copy.form_title %}</h2>
       <p>{% render 'collaboration-copy', key: 'intro', override: copy.intro %}</p>
@@ -186,6 +197,18 @@
     {
       "type": "header",
       "content": "Đề xuất"
+    },
+    {
+      "type": "color",
+      "id": "form_background",
+      "label": "Màu nền biểu mẫu",
+      "default": "#f8f2e9"
+    },
+    {
+      "type": "color",
+      "id": "form_text_color",
+      "label": "Màu chữ biểu mẫu",
+      "info": "Để trống để tự chọn chữ sáng hoặc tối theo màu nền. Nút gửi dùng màu chữ làm nền."
     },
     {
       "type": "text",

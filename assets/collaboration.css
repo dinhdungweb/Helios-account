@@ -36,6 +36,9 @@
   min-height: 51vw;
   padding: 6vw var(--gutter);
 }
+.header-section-overlap:not(.nav-opaque) #page-content > .shopify-section:first-child .collab__hero {
+  padding-top: calc(var(--nav-height, 0px) + 1em);
+}
 .collab__hero picture,
 .collab__hero::after {
   position: absolute;
@@ -149,6 +152,8 @@
   text-wrap: balance;
 }
 .collab__proposal {
+  background-color: var(--proposal-bg);
+  color: var(--proposal-text);
   padding: 4.5vw var(--gutter);
   display: grid;
   grid-template-columns: 42fr 53fr;
@@ -160,7 +165,6 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px 2.8vw;
   margin: 0;
-  color-scheme: dark;
 }
 .collab__wide {
   grid-column: 1 / -1;
@@ -201,6 +205,8 @@
 .collab__form .collab__button {
   grid-column: 1 / -1;
   justify-self: start;
+  background-color: var(--proposal-text);
+  color: var(--proposal-bg);
 }
 .collab .collab__button:focus-visible {
   outline-color: #b28436;
