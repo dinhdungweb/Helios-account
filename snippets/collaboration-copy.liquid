@@ -4,8 +4,8 @@
   @param {string} [override] - Merchant-provided translation.
 {% enddoc %}
 {%- if override != blank -%}
-  {{- override | escape -}}
+  {{- override | escape_once -}}
 {%- else -%}
   {%- assign translation_key = 'collaboration.' | append: key -%}
-  {{- translation_key | t | escape -}}
+  {{- translation_key | t | escape_once -}}
 {%- endif -%}
