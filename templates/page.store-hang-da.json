@@ -161,8 +161,8 @@
       "settings": {
         "part": "bottom",
         "address": "19 Phố Hàng Da, Phường Hoàn Kiếm, Hà Nội",
-        "opening_hours": "8:30 – 22:00, tất cả các ngày",
-        "open_time": "08:30",
+        "opening_hours": "9:30 – 22:00, tất cả các ngày",
+        "open_time": "09:30",
         "close_time": "22:00",
         "hotline": "0964 302 899",
         "map_url": "https://maps.app.goo.gl/s8HthagRRVfdhu5C9",
@@ -198,7 +198,7 @@
         "faq_heading": "Câu hỏi thường gặp",
         "final_label": "HELIOS đã có mặt tại",
         "final_heading": "19 Phố Hàng Da\nPhường Hoàn Kiếm, Hà Nội",
-        "final_text": "Mở cửa 8:30 – 22:00 mỗi ngày. Hẹn gặp bạn."
+        "final_text": "Mở cửa 9:30 – 22:00 mỗi ngày. Hẹn gặp bạn."
       }
     }
   },
