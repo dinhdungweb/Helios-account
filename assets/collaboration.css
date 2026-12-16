@@ -3,12 +3,10 @@
   --gutter: max(3.3vw, 18px);
   color: #fff;
   background: #000;
-  font: 400 clamp(16px, 1.95vw, 24px)/1.45 Arial, sans-serif;
   overflow-wrap: anywhere;
   text-align: left;
 }
 .collab :is(h1, h2, p) {
-  font-family: inherit;
   color: inherit;
   letter-spacing: normal;
   text-transform: none;
@@ -16,14 +14,11 @@
   text-align: inherit;
 }
 .collab :is(h1, h2) {
-  font-size: clamp(32px, 4.55vw, 72px);
   letter-spacing: -.045em;
-  line-height: 1.12;
   font-weight: 800;
   text-wrap: balance;
 }
 .collab p {
-  font-size: inherit;
   margin-top: .65em;
 }
 .collab a {
@@ -64,10 +59,6 @@
 .collab__intro {
   width: 47%;
 }
-.collab h1 {
-  font-size: clamp(42px, 6.7vw, 122px);
-  line-height: 1.06;
-}
 .collab__intro p {
   margin: 1em 0 1.45em;
 }
@@ -82,7 +73,8 @@
   padding: .55em 1.35em;
   min-height: 44px;
   color: black;
-  font: 600 clamp(16px, 1.95vw, 23px)/1.25 Arial, sans-serif;
+  font-weight: 600;
+  line-height: 1.25;
   letter-spacing: normal;
   text-transform: none;
   cursor: pointer;
@@ -140,7 +132,6 @@
   border: 1px solid #fff;
   margin-inline: -1vw;
   padding: 3vw 4vw;
-  font-size: clamp(22px, 3.15vw, 50px);
   line-height: 1.18;
   letter-spacing: -.035em;
   font-weight: 700;
@@ -166,9 +157,6 @@
   grid-template-columns: 42fr 53fr;
   gap: 5%;
 }
-.collab__proposal h2 {
-  font-size: clamp(36px, 5.1vw, 85px);
-}
 .collab__form {
   display: grid;
   align-content: start;
@@ -176,7 +164,6 @@
   gap: 12px 2.8vw;
   margin: 0;
   color-scheme: light;
-  font-size: clamp(15px, 1.55vw, 19px);
 }
 .collab__wide {
   grid-column: 1 / -1;
@@ -184,7 +171,6 @@
 .collab__form label {
   margin: 0;
   color: inherit;
-  font: inherit;
   text-transform: none;
   letter-spacing: normal;
 }
@@ -205,8 +191,6 @@
   padding: 3px 0;
   margin: 0;
   min-height: 28px;
-  font: inherit;
-  font-size: max(16px, 1em);
   height: auto;
 }
 .collab__form select {
@@ -252,16 +236,15 @@
   .collab__hero::after { background: linear-gradient(0deg, #000 2%, #000a 36%, transparent 74%); }
   .collab__hero img { object-position: 94% center; }
   .collab__intro { width: 100%; }
-  .collab h1 { max-width: 13ch; font-size: clamp(36px, 10.7vw, 58px); }
+  .collab h1 { max-width: 13ch; }
   .collab__intro p { margin: .8em 0 1.2em; }
   .collab__choices { padding-block: 28px 18px; }
   .collab__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 19px 12px;
     margin: 22px 0 28px;
-    font-size: clamp(14px, 3.8vw, 18px);
   }
-  .collab__projects { min-height: 120px; margin: 0; font-size: clamp(19px, 5vw, 28px); }
+  .collab__projects { min-height: 120px; margin: 0; }
   .collab__projects span { max-width: 64%; }
   .collab__proposal { grid-template-columns: minmax(0, 1fr); gap: 30px; padding-block: 38px; }
   .collab__form { grid-template-columns: minmax(0, 1fr); }
