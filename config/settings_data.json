@@ -368,20 +368,18 @@
               "menu": "menu-ch-n-trang-2"
             }
           },
+          "menu_LAVDam": {
+            "type": "menu",
+            "settings": {
+              "title": "KHÁM PHÁ",
+              "menu": "menu-chan-trang-kham-pha"
+            }
+          },
           "0e6cc1c0-857c-46ce-a06b-ebd10615e90f": {
             "type": "menu",
             "settings": {
-              "title": "DÀNH CHO KHÁCH HÀNG",
+              "title": "KẾT NỐI CÙNG HELIOS",
               "menu": "menu-chan-trang-3"
-            }
-          },
-          "text_contact": {
-            "type": "text",
-            "settings": {
-              "title": "LIÊN HỆ",
-              "text": "<p>Hotline hỗ trợ</p><p>Hà Nội: <a href=\"tel:0393278668\">039.327.8668</a></p><p>Hồ Chí Minh: <a href=\"tel:0794302899\">0794.302.899</a></p><p>Phản ánh chất lượng dịch vụ: <a href=\"tel:0981956116\">0981.956.116</a></p><p>Email: <a href=\"mailto:support@helios.vn\">support@helios.vn</a></p>",
-              "show_social_icons": false,
-              "enable_follow_on_shop": false
             }
           }
         },
@@ -389,8 +387,8 @@
           "1599643458732",
           "1599643486667",
           "1599643512956",
-          "0e6cc1c0-857c-46ce-a06b-ebd10615e90f",
-          "text_contact"
+          "menu_LAVDam",
+          "0e6cc1c0-857c-46ce-a06b-ebd10615e90f"
         ],
         "custom_css": [],
         "settings": {
