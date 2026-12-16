@@ -372,14 +372,14 @@
             "type": "menu",
             "settings": {
               "title": "KHÁM PHÁ",
-              "menu": "menu-chan-trang-kham-pha"
+              "menu": "menu-chan-trang-3"
             }
           },
           "0e6cc1c0-857c-46ce-a06b-ebd10615e90f": {
             "type": "menu",
             "settings": {
               "title": "KẾT NỐI CÙNG HELIOS",
-              "menu": "menu-chan-trang-3"
+              "menu": "menu-chan-trang-4"
             }
           }
         },
