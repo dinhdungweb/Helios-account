@@ -16,7 +16,7 @@
           "type": "choice",
           "settings": {
             "kind": "content",
-            "image": "shopify://shop_images/2aoborju9xvqwjz8kb9ovlbmjc9qhcz8jxliu0ja7.jpg",
+            "image": "shopify://shop_images/2aoborju9xyx7dx55acubxs5ztx5e2ud3licmn1s12.jpg",
             "title": "",
             "question": ""
           }
@@ -25,7 +25,7 @@
           "type": "choice",
           "settings": {
             "kind": "music",
-            "image": "shopify://shop_images/2aoborju9xgndygtl70h1ndloq04seavvgnrsajs8.jpg",
+            "image": "shopify://shop_images/2aoborju9xmv89a2hvmuhxmumcrud0qmltqklbr611.jpg",
             "title": "",
             "question": ""
           }
@@ -34,7 +34,7 @@
           "type": "choice",
           "settings": {
             "kind": "loan",
-            "image": "shopify://shop_images/2aoborju9xcl5lhquiz14ezl68ribvyo0mztnz3q9.jpg",
+            "image": "shopify://shop_images/2aoborju9xscck3antiioy59twifaw7p0gbqjahe10.jpg",
             "title": "",
             "question": ""
           }
@@ -43,7 +43,7 @@
           "type": "choice",
           "settings": {
             "kind": "product",
-            "image": "shopify://shop_images/2aoborju9xscck3antiioy59twifaw7p0gbqjahe10.jpg",
+            "image": "shopify://shop_images/2aoborju9xcl5lhquiz14ezl68ribvyo0mztnz3q9.jpg",
             "title": "",
             "question": ""
           }
@@ -52,7 +52,7 @@
           "type": "choice",
           "settings": {
             "kind": "event",
-            "image": "shopify://shop_images/2aoborju9xmv89a2hvmuhxmumcrud0qmltqklbr611.jpg",
+            "image": "shopify://shop_images/2aoborju9xgndygtl70h1ndloq04seavvgnrsajs8.jpg",
             "title": "",
             "question": ""
           }
@@ -61,7 +61,7 @@
           "type": "choice",
           "settings": {
             "kind": "travel",
-            "image": "shopify://shop_images/2aoborju9xyx7dx55acubxs5ztx5e2ud3licmn1s12.jpg",
+            "image": "shopify://shop_images/2aoborju9xvqwjz8kb9ovlbmjc9qhcz8jxliu0ja7.jpg",
             "title": "",
             "question": ""
           }
