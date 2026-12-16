@@ -16,7 +16,7 @@
           "type": "choice",
           "settings": {
             "kind": "content",
-            "image": "shopify://shop_images/2aoborjthmzb1htjyoxxd0m63d401nrhh5sgng9q2.jpg",
+            "image": "shopify://shop_images/2aoborju9xvqwjz8kb9ovlbmjc9qhcz8jxliu0ja7.jpg",
             "title": "",
             "question": ""
           }
@@ -25,7 +25,7 @@
           "type": "choice",
           "settings": {
             "kind": "music",
-            "image": "shopify://shop_images/2aoborjthnjhhqm0eq5s7iz8xt2ikyxqv6rgmjqg5.jpg",
+            "image": "shopify://shop_images/2aoborju9xgndygtl70h1ndloq04seavvgnrsajs8.jpg",
             "title": "",
             "question": ""
           }
@@ -34,7 +34,7 @@
           "type": "choice",
           "settings": {
             "kind": "loan",
-            "image": "shopify://shop_images/2aoborjthnqu7zfajliv9cvysljm9q2aezupogg04.jpg",
+            "image": "shopify://shop_images/2aoborju9xcl5lhquiz14ezl68ribvyo0mztnz3q9.jpg",
             "title": "",
             "question": ""
           }
@@ -43,7 +43,7 @@
           "type": "choice",
           "settings": {
             "kind": "product",
-            "image": "shopify://shop_images/2aoborjthnamjsfmr04pd5anyzimqxca8lfljbua6.jpg",
+            "image": "shopify://shop_images/2aoborju9xscck3antiioy59twifaw7p0gbqjahe10.jpg",
             "title": "",
             "question": ""
           }
@@ -52,7 +52,7 @@
           "type": "choice",
           "settings": {
             "kind": "event",
-            "image": "shopify://shop_images/2aoborjthmmcamaqungpv9ymwik4e2g7iwq3ebro1.jpg",
+            "image": "shopify://shop_images/2aoborju9xmv89a2hvmuhxmumcrud0qmltqklbr611.jpg",
             "title": "",
             "question": ""
           }
@@ -61,7 +61,7 @@
           "type": "choice",
           "settings": {
             "kind": "travel",
-            "image": "shopify://shop_images/2aoborjthn5sfayow2owgwyydxe5voaknhidmjp23.jpg",
+            "image": "shopify://shop_images/2aoborju9xyx7dx55acubxs5ztx5e2ud3licmn1s12.jpg",
             "title": "",
             "question": ""
           }
@@ -76,11 +76,12 @@
         "travel"
       ],
       "settings": {
-        "hero": "shopify://shop_images/2aOboRJsyqtsPAcez7cZwXlh6TvFisLTHsHB0wy0.jpg",
-        "hero_mobile": "shopify://shop_images/2aOboRJt2H47YDeGK7tPvJlfBEvPxW6bXIrpbC1g.jpg",
+        "hero": "shopify://shop_images/2aoborjtzhvi5qd8fsks6mo8ircykh1rljbwaz9m14.jpg",
+        "hero_mobile": "shopify://shop_images/2aoborjtzhmwraiqthnkzu6zxdmaysb5hrja4cc013.jpg",
         "title": "",
         "subtitle": "",
         "cta": "",
+        "brand_intro": "",
         "options": "",
         "projects_image": "shopify://shop_images/DSC9642_1.jpg",
         "projects": "",
@@ -104,7 +105,9 @@
         "partner": "",
         "partner_url": "shopify://pages/helios-partnership",
         "recipient_email": "anhnguyentvn@gmail.com",
-        "api_url": "https://helios-tier-pricing-api-h543.vercel.app/api/partnership"
+        "api_url": "https://helios-tier-pricing-api-h543.vercel.app/api/partnership",
+        "success_message": "",
+        "error_message": ""
       }
     }
   },
