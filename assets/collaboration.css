@@ -93,6 +93,14 @@
 .collab__partner a::after {
   margin-left: .45em;
 }
+.collab__brand-intro {
+  max-width: 90ch;
+  margin-inline: var(--gutter);
+  padding-top: max(28px, 3vw);
+}
+.collab__brand-intro > :first-child {
+  margin-top: 0;
+}
 .collab__choices {
   padding: 4vw var(--gutter) 1.8vw;
 }

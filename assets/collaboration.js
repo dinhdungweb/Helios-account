@@ -15,7 +15,7 @@ if (!customElements.get('helios-collaboration')) {
       let previousType;
 
       const updateFields = () => {
-        const { kind, question } = type.selectedOptions[0].dataset;
+        const { question } = type.selectedOptions[0].dataset;
         if (type.value !== previousType) {
           if (previousType) answers.set(previousType, answer.value);
           previousType = type.value;
@@ -24,8 +24,7 @@ if (!customElements.get('helios-collaboration')) {
           followup.hidden = answer.disabled = !question;
         }
 
-        const international = country.value && !/^(VN|Viet\s?Nam|Việt Nam)$/i.test(country.value);
-        const visiting = international && (kind === 'travel' || kind === 'content');
+        const visiting = country.value && !/^(VN|Viet\s?Nam|Việt Nam)$/i.test(country.value);
         for (const date of [arrival, departure]) {
           date.closest('[data-visit]').hidden = date.disabled = !visiting;
         }

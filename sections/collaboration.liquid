@@ -36,6 +36,14 @@
     </div>
   </div>
 
+  <div class="collab__brand-intro">
+    {% if copy.brand_intro != blank %}
+      {{ copy.brand_intro }}
+    {% else %}
+      {{ 'collaboration.brand_intro_html' | t }}
+    {% endif %}
+  </div>
+
   <div class="collab__choices" style="--types-image: url('{{ 'collaboration-types.jpg' | asset_url }}')">
     <h2>{% render 'collaboration-copy', key: 'options', override: copy.options %}</h2>
     <div class="collab__grid">
@@ -178,6 +186,12 @@
       "type": "text",
       "id": "cta",
       "label": "Nút mở biểu mẫu"
+    },
+    {
+      "type": "richtext",
+      "id": "brand_intro",
+      "label": "Giới thiệu dưới ảnh bìa",
+      "info": "Để trống để dùng nội dung Việt và Anh có sẵn. Nếu sửa, hãy thêm bản dịch trong Translate & Adapt."
     },
     {
       "type": "text",
