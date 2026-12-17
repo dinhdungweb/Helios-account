@@ -104,7 +104,7 @@
         "partner_prompt": "",
         "partner": "",
         "partner_url": "shopify://pages/helios-partnership",
-        "recipient_email": "anhnguyentvn@gmail.com",
+        "recipient_email": "pr@helios.vn",
         "api_url": "https://helios-tier-pricing-api-h543.vercel.app/api/partnership",
         "success_message": "",
         "error_message": ""
