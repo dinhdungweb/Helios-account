@@ -11,6 +11,7 @@
   "sections": {
     "main": {
       "type": "main-collection",
+      "disabled": true,
       "settings": {
         "show_collection_content": true,
         "show_collection_image": true,
@@ -33,9 +34,115 @@
         "enable_sorting": true,
         "show_featured_in_sort": true
       }
+    },
+    "slideshow_dt3JpA": {
+      "type": "slideshow",
+      "blocks": {
+        "image_NDpjUV": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/banner_ngang1_46c2dab8-5418-4280-aa98-8da5309c6117.jpg",
+            "mobile_image": "shopify://shop_images/banner_d_c.jpg",
+            "slide_link": "",
+            "subheading": "",
+            "title": "",
+            "title_size": 60,
+            "title_width": 12,
+            "heading_h1": false,
+            "text": "",
+            "enlarge_text": true,
+            "button_label": "",
+            "button_style": "button",
+            "overlay_position": "position--hcenter position--vcenter",
+            "overlay_position_mobile": "position--hcenter-xs position--vcenter-xs"
+          }
+        }
+      },
+      "block_order": [
+        "image_NDpjUV"
+      ],
+      "name": "Slideshow",
+      "settings": {
+        "height": "adapt",
+        "height_desktop": 600,
+        "height_mobile": 500,
+        "full_width": true,
+        "mobile_overlay_under": false,
+        "overlay_style_tint": false,
+        "slide_transition": "slide",
+        "slide_navigation": "dots",
+        "autoplay": true,
+        "autoplay_speed": 7
+      }
+    },
+    "rich_text_x9KRhD": {
+      "type": "rich-text",
+      "name": "Rich text",
+      "settings": {
+        "subheading": "",
+        "title": "VIGIL ANGEL",
+        "title_size": 48,
+        "title_width": 12,
+        "heading_h1": false,
+        "text": "<p>Càng trưởng thành, ta càng học cách tự mình đứng vững và trở thành chỗ dựa cho những người bên cạnh. Những lần vấp ngã có thể để lại dấu vết, nhưng cũng chính những trải nghiệm ấy tôi luyện nên bản lĩnh của mỗi người.</p><p>Như đôi cánh không còn nguyên vẹn, nhưng những dấu vết ấy chưa bao giờ làm mất đi giá trị của nó. Trân trọng chặng đường đã qua, mang theo bản lĩnh và niềm tin để tiếp tục bước về phía trước.</p>",
+        "image_width": 120,
+        "button_label": "",
+        "button_link": "",
+        "button_style": "auto",
+        "text_alignment": "center",
+        "enlarge_text": false,
+        "full_width": false,
+        "no_padding_bottom": false,
+        "color_scheme": "standard",
+        "color_bg": "",
+        "color_text": ""
+      }
+    },
+    "featured_collection_dFithJ": {
+      "type": "featured-collection",
+      "name": "Featured collection",
+      "settings": {
+        "title": "",
+        "featured_collection_align": "left",
+        "collection": "",
+        "layout": "rows",
+        "show_arrows": true,
+        "show_dots": false,
+        "show_progress": false,
+        "dot_color": "#777777",
+        "dot_active_color": "#ffffff",
+        "featured_addtocart_hide": false,
+        "show_add_to_cart": true,
+        "show_title": true,
+        "show_price": true,
+        "show_review": true,
+        "show_vendor": false,
+        "grid": 3,
+        "rows": 2,
+        "grid_mobile": "2",
+        "hide_swatches": false,
+        "alternate_bg_color": false,
+        "show_view_all": false
+      }
+    },
+    "companion_journey_section_qBBNpU": {
+      "type": "companion-journey-section",
+      "name": "Helios Jewelry Section",
+      "settings": {
+        "background_color": "rgba(0,0,0,0)",
+        "heading": "Dành tặng người đồng hành cùng bạn",
+        "text": "Cuối năm là dịp để nhìn lại chặng đường đã\nqua, trân trọng những nỗ lực của bản thân\nvà những người đã luôn đồng hành cùng\nmình.\n\nChế tác từ HELIOS có thể là món quà dành\nđánh dấu những gì đã vượt qua, hoặc như\nmột cách gửi gắm niềm tin và sự ủng hộ trên con đường đã chọn.",
+        "image1": "shopify://shop_images/banner_d_c.jpg",
+        "image2": "shopify://shop_images/Image_37.jpg",
+        "image3": "shopify://shop_images/Thi_t_k_ch_a_co_ten_31.png"
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "slideshow_dt3JpA",
+    "rich_text_x9KRhD",
+    "featured_collection_dFithJ",
+    "companion_journey_section_qBBNpU"
   ]
 }
