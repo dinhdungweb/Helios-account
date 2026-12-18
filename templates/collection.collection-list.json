@@ -299,6 +299,14 @@
     "gallery_2_columns_VqBPxe": {
       "type": "gallery-2-columns",
       "blocks": {
+        "image_L4Qfk4": {
+          "type": "image",
+          "settings": {
+            "block_image": "shopify://shop_images/banner_ngang1.jpg",
+            "block_link": "shopify://collections/vigil-angel",
+            "link_target": "_self"
+          }
+        },
         "image_Ti43cR": {
           "type": "image",
           "settings": {
@@ -480,6 +488,7 @@
         }
       },
       "block_order": [
+        "image_L4Qfk4",
         "image_Ti43cR",
         "image_CWNrVL",
         "image_HjJENb",
