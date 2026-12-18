@@ -179,26 +179,13 @@
             "width_mobile": 220,
             "rotation": 0
           }
-        },
-        "image_6g8ikH": {
-          "type": "image",
-          "settings": {
-            "alt_text": "",
-            "caption": "",
-            "link": "",
-            "open_new_tab": false,
-            "width_desktop": 320,
-            "width_mobile": 220,
-            "rotation": 0
-          }
         }
       },
       "block_order": [
         "image_KkRNVb",
         "image_fpkD8P",
         "image_thNT84",
-        "image_CetfMN",
-        "image_6g8ikH"
+        "image_CetfMN"
       ],
       "name": "Image marquee",
       "settings": {
@@ -213,7 +200,7 @@
         "gap_desktop": 32,
         "gap_mobile": 14,
         "image_height_desktop": 440,
-        "image_height_mobile": 160,
+        "image_height_mobile": 350,
         "image_fit": "cover",
         "enable_animation": true,
         "direction": "left",
