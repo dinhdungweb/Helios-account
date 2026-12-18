@@ -117,7 +117,7 @@
         "show_price": true,
         "show_review": true,
         "show_vendor": false,
-        "grid": 3,
+        "grid": 4,
         "rows": 2,
         "grid_mobile": "2",
         "hide_swatches": false,
@@ -224,8 +224,8 @@
         "hover_scale": 104,
         "shadow_opacity": 8,
         "caption_size": 14,
-        "padding_top": 0,
-        "padding_bottom": 0,
+        "padding_top": 40,
+        "padding_bottom": 12,
         "padding_horizontal": 24,
         "padding_horizontal_mobile": 16
       }
