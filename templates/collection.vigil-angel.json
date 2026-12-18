@@ -125,6 +125,111 @@
         "show_view_all": false
       }
     },
+    "image_marquee_Wp7Mx7": {
+      "type": "image-marquee",
+      "blocks": {
+        "image_KkRNVb": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/DSC02938.jpg",
+            "alt_text": "",
+            "caption": "",
+            "link": "",
+            "open_new_tab": false,
+            "width_desktop": 320,
+            "width_mobile": 220,
+            "rotation": 0
+          }
+        },
+        "image_fpkD8P": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/DSC02963_fbe39273-0ca6-450f-b078-0a38c40f3330.jpg",
+            "alt_text": "",
+            "caption": "",
+            "link": "",
+            "open_new_tab": false,
+            "width_desktop": 320,
+            "width_mobile": 220,
+            "rotation": 0
+          }
+        },
+        "image_thNT84": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/DSC02939.jpg",
+            "alt_text": "",
+            "caption": "",
+            "link": "",
+            "open_new_tab": false,
+            "width_desktop": 320,
+            "width_mobile": 220,
+            "rotation": 0
+          }
+        },
+        "image_CetfMN": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/DSC02951.jpg",
+            "alt_text": "",
+            "caption": "",
+            "link": "",
+            "open_new_tab": false,
+            "width_desktop": 320,
+            "width_mobile": 220,
+            "rotation": 0
+          }
+        }
+      },
+      "block_order": [
+        "image_KkRNVb",
+        "image_fpkD8P",
+        "image_thNT84",
+        "image_CetfMN"
+      ],
+      "name": "Image marquee",
+      "settings": {
+        "heading": "",
+        "subheading": "",
+        "text_alignment": "center",
+        "title_size": 42,
+        "title_size_mobile": 30,
+        "full_width": true,
+        "content_width": 1400,
+        "vertical_alignment": "center",
+        "gap_desktop": 20,
+        "gap_mobile": 14,
+        "image_height_desktop": 440,
+        "image_height_mobile": 160,
+        "image_fit": "cover",
+        "enable_animation": true,
+        "direction": "left",
+        "speed": 30,
+        "speed_mobile": 24,
+        "pause_on_hover": true,
+        "respect_reduced_motion": false,
+        "edge_fade": true,
+        "fade_width": 80,
+        "background_color": "rgba(0,0,0,0)",
+        "background_gradient": "",
+        "text_color": "#111111",
+        "caption_color": "#111111",
+        "item_background": "#f4f4f4",
+        "border_color": "#dedede",
+        "border_width": 0,
+        "corner_radius": 0,
+        "image_opacity": 100,
+        "grayscale": false,
+        "color_on_hover": true,
+        "hover_scale": 104,
+        "shadow_opacity": 8,
+        "caption_size": 14,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_horizontal": 24,
+        "padding_horizontal_mobile": 16
+      }
+    },
     "companion_journey_section_qBBNpU": {
       "type": "companion-journey-section",
       "name": "Helios Jewelry Section",
@@ -143,6 +248,7 @@
     "slideshow_dt3JpA",
     "rich_text_x9KRhD",
     "featured_collection_dFithJ",
+    "image_marquee_Wp7Mx7",
     "companion_journey_section_qBBNpU"
   ]
 }
