@@ -136,7 +136,7 @@
             "caption": "",
             "link": "",
             "open_new_tab": false,
-            "width_desktop": 320,
+            "width_desktop": 400,
             "width_mobile": 220,
             "rotation": 0
           }
@@ -149,7 +149,7 @@
             "caption": "",
             "link": "",
             "open_new_tab": false,
-            "width_desktop": 320,
+            "width_desktop": 400,
             "width_mobile": 220,
             "rotation": 0
           }
@@ -162,7 +162,7 @@
             "caption": "",
             "link": "",
             "open_new_tab": false,
-            "width_desktop": 320,
+            "width_desktop": 400,
             "width_mobile": 220,
             "rotation": 0
           }
@@ -175,7 +175,7 @@
             "caption": "",
             "link": "",
             "open_new_tab": false,
-            "width_desktop": 320,
+            "width_desktop": 400,
             "width_mobile": 220,
             "rotation": 0
           }
@@ -199,7 +199,7 @@
         "vertical_alignment": "center",
         "gap_desktop": 32,
         "gap_mobile": 14,
-        "image_height_desktop": 440,
+        "image_height_desktop": 560,
         "image_height_mobile": 350,
         "image_fit": "cover",
         "enable_animation": true,
