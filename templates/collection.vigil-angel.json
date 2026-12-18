@@ -179,13 +179,26 @@
             "width_mobile": 220,
             "rotation": 0
           }
+        },
+        "image_6g8ikH": {
+          "type": "image",
+          "settings": {
+            "alt_text": "",
+            "caption": "",
+            "link": "",
+            "open_new_tab": false,
+            "width_desktop": 320,
+            "width_mobile": 220,
+            "rotation": 0
+          }
         }
       },
       "block_order": [
         "image_KkRNVb",
         "image_fpkD8P",
         "image_thNT84",
-        "image_CetfMN"
+        "image_CetfMN",
+        "image_6g8ikH"
       ],
       "name": "Image marquee",
       "settings": {
