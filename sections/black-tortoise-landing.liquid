@@ -1,0 +1,254 @@
+{%- liquid
+  assign cards = section.blocks | where: 'type', 'card'
+  assign all_slides = section.blocks | where: 'type', 'slide'
+
+  assign card_count = 0
+  for block in cards
+    if block.settings.image != blank or request.design_mode
+      assign card_count = card_count | plus: 1
+    endif
+  endfor
+
+  assign slide_count = 0
+  for block in all_slides
+    if block.settings.image != blank or request.design_mode
+      assign slide_count = slide_count | plus: 1
+    endif
+  endfor
+
+  # Mỗi nhóm cần đủ ảnh để phủ kín khung, nếu không dải ảnh sẽ hở khi chạy
+  assign repeats = 1
+  if slide_count > 0
+    assign repeats = 6.0 | divided_by: slide_count | ceil
+  endif
+-%}
+
+<div
+  id="BlackTortoise-{{ section.id }}"
+  class="btl header-overlap-section needs-alt-logo{% if section.settings.soft_edges %} btl--soft{% endif %}"
+  style="--btl-bg: {{ section.settings.background_color }}; --btl-marquee-duration: {{ section.settings.marquee_speed }}s;"
+>
+  <div class="btl__hero">
+    {%- if section.settings.hero_image != blank -%}
+      <picture>
+        {%- if section.settings.hero_image_mobile != blank -%}
+          <source media="(max-width: 749px)" srcset="{{ section.settings.hero_image_mobile | image_url: width: 900 }}">
+        {%- endif -%}
+        {{ section.settings.hero_image | image_url: width: 2400 | image_tag: widths: '750, 1100, 1500, 1920, 2400', sizes: '(min-width: 1920px) 1920px, 100vw', loading: 'eager', fetchpriority: 'high' }}
+      </picture>
+    {%- elsif request.design_mode -%}
+      <span class="btl__empty">Ảnh hero (1920 × 975)</span>
+    {%- endif -%}
+  </div>
+
+  <div class="btl__intro">
+    <h1 class="btl__title">
+      {%- if section.settings.title_image != blank -%}
+        {%- assign title_alt = section.settings.title_image.alt | default: section.settings.title -%}
+        {{ section.settings.title_image | image_url: width: 1500 | image_tag: widths: '400, 800, 1100, 1500', sizes: '(max-width: 749px) 65vw, 1045px', loading: 'eager', alt: title_alt }}
+      {%- else -%}
+        <span class="btl__title-text">{{ section.settings.title | escape }}</span>
+      {%- endif -%}
+    </h1>
+    {%- if section.settings.intro != blank -%}
+      <div class="btl__text btl__text--intro">{{ section.settings.intro }}</div>
+    {%- elsif request.design_mode -%}
+      <div class="btl__text btl__text--intro btl__hint">Nhập đoạn giới thiệu</div>
+    {%- endif -%}
+  </div>
+
+  {%- if section.settings.model_image != blank -%}
+    <div class="btl__model btl__frame">
+      {{ section.settings.model_image | image_url: width: 2000 | image_tag: widths: '500, 800, 1200, 1600, 2000', sizes: '(max-width: 749px) 100vw, (min-width: 1920px) 1285px, 67vw', loading: 'lazy' }}
+    </div>
+  {%- elsif request.design_mode -%}
+    <div class="btl__model btl__frame"><span class="btl__empty">Ảnh bàn tay (1285 × 1120)</span></div>
+  {%- endif -%}
+
+  {%- if section.settings.text_1 != blank -%}
+    <div class="btl__text btl__text--one">{{ section.settings.text_1 }}</div>
+  {%- elsif request.design_mode -%}
+    <div class="btl__text btl__text--one btl__hint">Nhập đoạn chữ 1</div>
+  {%- endif -%}
+
+  {%- if card_count > 0 -%}
+    <div class="btl__cards">
+      {%- for block in cards -%}
+        {%- if block.settings.image != blank or request.design_mode -%}
+          {%- assign card_tag = 'div' -%}
+          {%- if block.settings.link != blank -%}{%- assign card_tag = 'a' -%}{%- endif -%}
+          <{{ card_tag }} class="btl__card btl__frame"{% if block.settings.link != blank %} href="{{ block.settings.link }}"{% if block.settings.label != blank %} aria-label="{{ block.settings.label | escape }}"{% endif %}{% endif %} {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              {%- assign card_alt = block.settings.image.alt | default: block.settings.label -%}
+              {{ block.settings.image | image_url: width: 1200 | image_tag: widths: '300, 500, 800, 1200', sizes: '(max-width: 749px) 65vw, (min-width: 1920px) 408px, 22vw', loading: 'lazy', alt: card_alt }}
+            {%- else -%}
+              <span class="btl__empty">{{ block.settings.label | default: 'Ảnh sản phẩm' | escape }}</span>
+            {%- endif -%}
+          </{{ card_tag }}>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.text_2 != blank -%}
+    <div class="btl__text btl__text--two">{{ section.settings.text_2 }}</div>
+  {%- elsif request.design_mode -%}
+    <div class="btl__text btl__text--two btl__hint">Nhập đoạn chữ 2</div>
+  {%- endif -%}
+
+  {%- comment -%} Một dải ảnh dùng chung cho PC và mobile nên hai bản luôn cùng ảnh {%- endcomment -%}
+  {%- if slide_count > 0 -%}
+    <div class="btl__marquee{% if section.settings.pause_marquee %} btl__marquee--pausable{% endif %}">
+      <div class="btl__track">
+        {%- for copy in (1..2) -%}
+          {%- for repeat in (1..repeats) -%}
+            {%- for block in all_slides -%}
+              {%- if block.settings.image != blank or request.design_mode -%}
+                {%- assign is_original = false -%}
+                {%- if copy == 1 and repeat == 1 -%}{%- assign is_original = true -%}{%- endif -%}
+                <div class="btl__slide"{% if is_original %} {{ block.shopify_attributes }}{% else %} aria-hidden="true"{% endif %}>
+                  {%- if block.settings.image != blank -%}
+                    {%- assign slide_alt = '' -%}
+                    {%- if is_original -%}{%- assign slide_alt = block.settings.image.alt -%}{%- endif -%}
+                    {{ block.settings.image | image_url: width: 1000 | image_tag: widths: '300, 500, 750, 1000', sizes: '(max-width: 749px) 39vw, (min-width: 1920px) 434px, 23vw', loading: 'lazy', alt: slide_alt }}
+                  {%- else -%}
+                    <span class="btl__empty">Ảnh trượt</span>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endfor -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.final_image != blank -%}
+    <div class="btl__final">
+      <picture>
+        {%- if section.settings.final_image_mobile != blank -%}
+          <source media="(max-width: 749px)" srcset="{{ section.settings.final_image_mobile | image_url: width: 900 }}">
+        {%- endif -%}
+        {{ section.settings.final_image | image_url: width: 2400 | image_tag: widths: '750, 1100, 1500, 1920, 2400', sizes: '(min-width: 1920px) 1920px, 100vw', loading: 'lazy' }}
+      </picture>
+    </div>
+  {%- elsif request.design_mode -%}
+    <div class="btl__final"><span class="btl__empty">Ảnh cuối trang (1920 × 1530)</span></div>
+  {%- endif -%}
+</div>
+
+{% style %}
+  /* --u: 1px trong thiết kế, co theo màn hình (PC 1920, mobile 402) */
+  #BlackTortoise-{{ section.id }} { --u: min(calc(100vw / 1920), 1px); position: relative; width: 100%; overflow: hidden; color: #fff; background: var(--btl-bg); }
+  #BlackTortoise-{{ section.id }}, #BlackTortoise-{{ section.id }} * { box-sizing: border-box; }
+  #BlackTortoise-{{ section.id }} img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+  #BlackTortoise-{{ section.id }} .btl__hero { position: relative; width: 100%; max-width: 1920px; height: calc(975 * var(--u)); margin: 0 auto; overflow: hidden; }
+  #BlackTortoise-{{ section.id }} .btl__hero::after { content: ''; position: absolute; inset: auto 0 0; height: 22%; background: linear-gradient(to bottom, transparent, var(--btl-bg)); pointer-events: none; }
+  #BlackTortoise-{{ section.id }} .btl__intro { padding-top: calc(75 * var(--u)); }
+  #BlackTortoise-{{ section.id }} .btl__title { width: calc(1045 * var(--u)); margin: 0 auto; font-size: calc(180 * var(--u)); line-height: 1.15; text-align: center; }
+  #BlackTortoise-{{ section.id }} .btl__title img { height: auto; }
+  #BlackTortoise-{{ section.id }} .btl__title-text { display: block; font-family: 'UTM Copperplate', 'Font-1785468145119', 'Copperplate', 'Times New Roman', serif; font-weight: 700; white-space: nowrap; text-transform: uppercase; color: #c9ccd0; background: linear-gradient(180deg, #fff 15%, #8b9096 50%, #e6e8ea 62%, #6d7176 90%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  #BlackTortoise-{{ section.id }} .btl__text { margin: 0 auto; color: rgba(255,255,255,.7); font-family: 'Font-1785468145119', 'Copperplate', 'Copperplate Gothic Light', Georgia, serif; font-size: calc(25 * var(--u)); font-weight: 600; line-height: 1.35; text-align: center; text-transform: uppercase; text-wrap: balance; }
+  #BlackTortoise-{{ section.id }} .btl__text p { margin: 0; text-wrap: inherit; font: inherit; color: inherit; }
+  #BlackTortoise-{{ section.id }} .btl__text--intro { width: calc(1025 * var(--u)); margin-top: calc(35 * var(--u)); }
+  #BlackTortoise-{{ section.id }} .btl__text--one { width: calc(830 * var(--u)); margin-top: calc(25 * var(--u)); }
+  #BlackTortoise-{{ section.id }} .btl__text--two { width: calc(830 * var(--u)); margin-top: calc(130 * var(--u)); }
+  #BlackTortoise-{{ section.id }} .btl__frame { position: relative; display: block; overflow: hidden; }
+  #BlackTortoise-{{ section.id }}.btl--soft .btl__frame::after { content: ''; position: absolute; inset: -1px; box-shadow: inset 0 0 calc(60 * var(--u)) calc(18 * var(--u)) var(--btl-bg); pointer-events: none; }
+  #BlackTortoise-{{ section.id }} .btl__model { width: calc(1285 * var(--u)); height: calc(1120 * var(--u)); margin: calc(80 * var(--u)) auto 0; }
+  #BlackTortoise-{{ section.id }} .btl__cards { display: flex; justify-content: center; flex-wrap: wrap; gap: calc(30 * var(--u)); width: calc(1285 * var(--u)); margin: calc(290 * var(--u)) auto 0; }
+  #BlackTortoise-{{ section.id }} .btl__card { flex: 0 0 calc(408 * var(--u)); height: calc(552 * var(--u)); }
+  #BlackTortoise-{{ section.id }} .btl__marquee { position: relative; width: calc(1352 * var(--u)); height: calc(704 * var(--u)); margin: calc(130 * var(--u)) auto 0; overflow: hidden; }
+  #BlackTortoise-{{ section.id }} .btl__marquee::before, #BlackTortoise-{{ section.id }} .btl__marquee::after { content: ''; position: absolute; z-index: 2; left: 50%; width: calc(1680 * var(--u)); height: calc(198 * var(--u)); border-radius: 50%; background: var(--btl-bg); transform: translateX(-50%); pointer-events: none; }
+  #BlackTortoise-{{ section.id }} .btl__marquee::before { top: calc(-149 * var(--u)); }
+  #BlackTortoise-{{ section.id }} .btl__marquee::after { bottom: calc(-149 * var(--u)); }
+  #BlackTortoise-{{ section.id }} .btl__track { display: flex; width: max-content; height: 100%; animation: btl-marquee-{{ section.id }} var(--btl-marquee-duration) linear infinite; }
+  #BlackTortoise-{{ section.id }} .btl__slide { flex: none; width: calc(434 * var(--u)); height: 100%; margin-right: calc(25 * var(--u)); overflow: hidden; }
+  #BlackTortoise-{{ section.id }} .btl__final { position: relative; width: 100%; max-width: 1920px; height: calc(1530 * var(--u)); margin: calc(200 * var(--u)) auto 0; }
+  #BlackTortoise-{{ section.id }} .btl__final::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: 14%; background: linear-gradient(to top, transparent, var(--btl-bg)); pointer-events: none; }
+  #BlackTortoise-{{ section.id }} .btl__empty { display: grid; width: 100%; height: 100%; padding: 8px; place-items: center; color: #9a9a9a; background: #1d1f21; font-size: 13px; text-align: center; }
+  #BlackTortoise-{{ section.id }} .btl__hint { opacity: .5; }
+  @keyframes btl-marquee-{{ section.id }} { to { transform: translate3d(-50%, 0, 0); } }
+
+  @media (hover: hover) {
+    #BlackTortoise-{{ section.id }} .btl__marquee--pausable:hover .btl__track { animation-play-state: paused; }
+  }
+  @media (max-width: 749px) {
+    #BlackTortoise-{{ section.id }} { --u: calc(100vw / 402); }
+    #BlackTortoise-{{ section.id }} .btl__hero { height: calc(224 * var(--u)); }
+    #BlackTortoise-{{ section.id }} .btl__intro { padding-top: calc(26 * var(--u)); }
+    #BlackTortoise-{{ section.id }} .btl__title { width: calc(262 * var(--u)); font-size: calc(45 * var(--u)); }
+    #BlackTortoise-{{ section.id }} .btl__text { font-size: calc(11 * var(--u)); }
+    #BlackTortoise-{{ section.id }} .btl__text--intro { width: calc(270 * var(--u)); margin-top: calc(10 * var(--u)); }
+    #BlackTortoise-{{ section.id }} .btl__model { width: 100%; height: calc(335 * var(--u)); margin-top: calc(10 * var(--u)); }
+    #BlackTortoise-{{ section.id }} .btl__text--one { width: calc(270 * var(--u)); margin-top: calc(40 * var(--u)); }
+    #BlackTortoise-{{ section.id }} .btl__cards { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: calc(12 * var(--u)); width: 100%; margin-top: calc(70 * var(--u)); }
+    #BlackTortoise-{{ section.id }} .btl__card { flex: none; width: calc(262 * var(--u)); height: calc(253 * var(--u)); }
+    #BlackTortoise-{{ section.id }}.btl--soft .btl__frame::after { box-shadow: inset 0 0 calc(20 * var(--u)) calc(6 * var(--u)) var(--btl-bg); }
+    #BlackTortoise-{{ section.id }} .btl__text--two { width: calc(310 * var(--u)); margin-top: calc(110 * var(--u)); }
+    #BlackTortoise-{{ section.id }} .btl__marquee { width: 100%; height: calc(250 * var(--u)); margin-top: calc(85 * var(--u)); }
+    #BlackTortoise-{{ section.id }} .btl__marquee::before, #BlackTortoise-{{ section.id }} .btl__marquee::after { display: none; }
+    #BlackTortoise-{{ section.id }} .btl__slide { width: calc(154 * var(--u)); margin-right: calc(9 * var(--u)); }
+    #BlackTortoise-{{ section.id }} .btl__final { height: calc(484 * var(--u)); margin-top: calc(110 * var(--u)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #BlackTortoise-{{ section.id }} .btl__marquee { overflow-x: auto; }
+    #BlackTortoise-{{ section.id }} .btl__track { animation: none; }
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Landing Huyền Vũ",
+  "tag": "section",
+  "class": "section-black-tortoise-landing",
+  "settings": [
+    { "type": "color", "id": "background_color", "label": "Màu nền", "default": "#000000" },
+    { "type": "checkbox", "id": "soft_edges", "label": "Làm mờ viền ảnh bàn tay và ảnh sản phẩm", "default": true },
+    { "type": "header", "content": "Phần đầu trang" },
+    { "type": "image_picker", "id": "hero_image", "label": "Ảnh hero", "info": "Tỉ lệ khoảng 1920 × 975" },
+    { "type": "image_picker", "id": "hero_image_mobile", "label": "Ảnh hero mobile (không bắt buộc)", "info": "Để trống sẽ dùng ảnh PC" },
+    { "type": "image_picker", "id": "title_image", "label": "Ảnh chữ Huyền Vũ (không bắt buộc)", "info": "PNG nền trong suốt, cắt sát chữ. Để trống sẽ hiện tiêu đề dạng chữ" },
+    { "type": "text", "id": "title", "label": "Tiêu đề", "default": "Huyền Vũ" },
+    { "type": "richtext", "id": "intro", "label": "Đoạn giới thiệu" },
+    { "type": "header", "content": "Phần giữa trang" },
+    { "type": "image_picker", "id": "model_image", "label": "Ảnh bàn tay", "info": "Tỉ lệ khoảng 1285 × 1120" },
+    { "type": "richtext", "id": "text_1", "label": "Đoạn chữ 1 (dưới ảnh bàn tay)" },
+    { "type": "richtext", "id": "text_2", "label": "Đoạn chữ 2 (dưới 3 ảnh sản phẩm)" },
+    { "type": "header", "content": "Dải ảnh trượt" },
+    { "type": "paragraph", "content": "Ảnh được thêm ở các khối Ảnh trượt, dùng chung cho PC và mobile." },
+    { "type": "range", "id": "marquee_speed", "label": "Thời gian chạy một vòng", "min": 5, "max": 60, "step": 1, "unit": "s", "default": 25 },
+    { "type": "checkbox", "id": "pause_marquee", "label": "Dừng khi rê chuột", "default": false },
+    { "type": "header", "content": "Cuối trang" },
+    { "type": "image_picker", "id": "final_image", "label": "Ảnh cuối trang", "info": "Tỉ lệ khoảng 1920 × 1530" },
+    { "type": "image_picker", "id": "final_image_mobile", "label": "Ảnh cuối trang mobile (không bắt buộc)", "info": "Để trống sẽ dùng ảnh PC" }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Ảnh sản phẩm",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Ảnh" },
+        { "type": "text", "id": "label", "label": "Tên (mô tả ảnh, không hiện trên trang)" },
+        { "type": "url", "id": "link", "label": "Liên kết (không bắt buộc)" }
+      ]
+    },
+    {
+      "type": "slide",
+      "name": "Ảnh trượt",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Ảnh", "info": "Ảnh dọc, tỉ lệ khoảng 434 × 704" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Landing Huyền Vũ",
+      "blocks": [
+        { "type": "card" }, { "type": "card" }, { "type": "card" },
+        { "type": "slide" }, { "type": "slide" }, { "type": "slide" }
+      ]
+    }
+  ]
+}
+{% endschema %}

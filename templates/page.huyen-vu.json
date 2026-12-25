@@ -1,0 +1,60 @@
+{
+  "sections": {
+    "main": {
+      "type": "black-tortoise-landing",
+      "blocks": {
+        "card_pendant": {
+          "type": "card",
+          "settings": {
+            "label": "Mặt dây Huyền Vũ"
+          }
+        },
+        "card_ring": {
+          "type": "card",
+          "settings": {
+            "label": "Nhẫn Huyền Vũ"
+          }
+        },
+        "card_bracelet": {
+          "type": "card",
+          "settings": {
+            "label": "Vòng tay Huyền Vũ"
+          }
+        },
+        "slide_1": {
+          "type": "slide",
+          "settings": {}
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {}
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "card_pendant",
+        "card_ring",
+        "card_bracelet",
+        "slide_1",
+        "slide_2",
+        "slide_3"
+      ],
+      "settings": {
+        "background_color": "#000000",
+        "soft_edges": true,
+        "title": "Huyền Vũ",
+        "marquee_speed": 25,
+        "pause_marquee": false,
+        "intro": "<p>Trong Tứ Tượng, Huyền Vũ trấn giữ phương Bắc, gắn với hành Thủy và hình ảnh rùa rắn quấn quanh, biểu trưng cho sự bền bỉ.</p>",
+        "text_1": "<p>Không cần ồn ào để chứng tỏ sức mạnh. Có những người chỉ lặng lẽ đứng vững.</p>",
+        "text_2": "<p>Mai rùa là sự che chở.<br/>Thân rắn là sự linh hoạt.<br/>Một tĩnh, một động, chung một hình hài.<br/>Đủ vững để đứng, đủ mềm để đi xa.</p>"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
