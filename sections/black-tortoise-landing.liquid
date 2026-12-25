@@ -78,12 +78,17 @@
         {%- if block.settings.image != blank or request.design_mode -%}
           {%- assign card_tag = 'div' -%}
           {%- if block.settings.link != blank -%}{%- assign card_tag = 'a' -%}{%- endif -%}
-          <{{ card_tag }} class="btl__card btl__frame"{% if block.settings.link != blank %} href="{{ block.settings.link }}"{% if block.settings.label != blank %} aria-label="{{ block.settings.label | escape }}"{% endif %}{% endif %} {{ block.shopify_attributes }}>
+          <{{ card_tag }} class="btl__card"{% if block.settings.link != blank %} href="{{ block.settings.link }}"{% if block.settings.name == blank and block.settings.label != blank %} aria-label="{{ block.settings.label | escape }}"{% endif %}{% endif %} {{ block.shopify_attributes }}>
+            <span class="btl__card-image btl__frame">
             {%- if block.settings.image != blank -%}
               {%- assign card_alt = block.settings.image.alt | default: block.settings.label -%}
               {{ block.settings.image | image_url: width: 1200 | image_tag: widths: '300, 500, 800, 1200', sizes: '(max-width: 749px) 65vw, (min-width: 1920px) 408px, 22vw', loading: 'lazy', alt: card_alt }}
             {%- else -%}
               <span class="btl__empty">{{ block.settings.label | default: 'Ảnh sản phẩm' | escape }}</span>
+            {%- endif -%}
+            </span>
+            {%- if block.settings.name != blank -%}
+              <span class="btl__card-name">{{ block.settings.name | escape }}</span>
             {%- endif -%}
           </{{ card_tag }}>
         {%- endif -%}
@@ -161,7 +166,9 @@
   #BlackTortoise-{{ section.id }}.btl--soft .btl__model::after { content: ''; position: absolute; inset: -1px; box-shadow: inset 0 0 calc(60 * var(--u)) calc(18 * var(--u)) var(--btl-bg); pointer-events: none; }
   #BlackTortoise-{{ section.id }} .btl__model { width: calc(1285 * var(--u)); height: calc(1120 * var(--u)); margin: calc(80 * var(--u)) auto 0; }
   #BlackTortoise-{{ section.id }} .btl__cards { display: flex; justify-content: center; flex-wrap: wrap; gap: calc(30 * var(--u)); width: calc(1285 * var(--u)); margin: calc(290 * var(--u)) auto 0; }
-  #BlackTortoise-{{ section.id }} .btl__card { flex: 0 0 calc(408 * var(--u)); height: calc(552 * var(--u)); }
+  #BlackTortoise-{{ section.id }} .btl__card { flex: 0 0 calc(408 * var(--u)); width: calc(408 * var(--u)); color: inherit; text-decoration: none; }
+  #BlackTortoise-{{ section.id }} .btl__card-image { height: calc(552 * var(--u)); }
+  #BlackTortoise-{{ section.id }} .btl__card-name { display: block; margin-top: calc(24 * var(--u)); color: rgba(255,255,255,.85); font-family: 'Font-1785468145119', 'Copperplate', 'Copperplate Gothic Light', Georgia, serif; font-size: calc(25 * var(--u)); font-weight: 600; line-height: 1.25; text-align: center; text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; }
   #BlackTortoise-{{ section.id }} .btl__marquee { position: relative; width: calc(1352 * var(--u)); height: calc(704 * var(--u)); margin: calc(130 * var(--u)) auto 0; overflow: hidden; }
   #BlackTortoise-{{ section.id }} .btl__marquee::before, #BlackTortoise-{{ section.id }} .btl__marquee::after { content: ''; position: absolute; z-index: 2; left: 50%; width: calc(1680 * var(--u)); height: calc(198 * var(--u)); border-radius: 50%; background: var(--btl-bg); transform: translateX(-50%); pointer-events: none; }
   #BlackTortoise-{{ section.id }} .btl__marquee::before { top: calc(-149 * var(--u)); }
@@ -189,7 +196,9 @@
     #BlackTortoise-{{ section.id }} .btl__model { width: 100%; height: calc(335 * var(--u)); margin-top: calc(10 * var(--u)); }
     #BlackTortoise-{{ section.id }} .btl__text--one { width: calc(270 * var(--u)); margin-top: calc(40 * var(--u)); }
     #BlackTortoise-{{ section.id }} .btl__cards { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: calc(12 * var(--u)); width: 100%; margin-top: calc(70 * var(--u)); }
-    #BlackTortoise-{{ section.id }} .btl__card { flex: none; width: calc(262 * var(--u)); height: calc(253 * var(--u)); }
+    #BlackTortoise-{{ section.id }} .btl__card { flex: none; width: calc(262 * var(--u)); }
+    #BlackTortoise-{{ section.id }} .btl__card-image { height: calc(253 * var(--u)); }
+    #BlackTortoise-{{ section.id }} .btl__card-name { margin: calc(10 * var(--u)) 0 calc(14 * var(--u)); font-size: calc(13 * var(--u)); }
     #BlackTortoise-{{ section.id }}.btl--soft .btl__model::after { box-shadow: inset 0 0 calc(20 * var(--u)) calc(6 * var(--u)) var(--btl-bg); }
     #BlackTortoise-{{ section.id }} .btl__text--two { width: calc(310 * var(--u)); margin-top: calc(110 * var(--u)); }
     #BlackTortoise-{{ section.id }} .btl__marquee { width: 100%; height: calc(250 * var(--u)); margin-top: calc(85 * var(--u)); }
@@ -235,7 +244,8 @@
       "name": "Ảnh sản phẩm",
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Ảnh" },
-        { "type": "text", "id": "label", "label": "Tên (mô tả ảnh, không hiện trên trang)" },
+        { "type": "text", "id": "name", "label": "Tên sản phẩm", "info": "Hiện dưới ảnh. Để trống sẽ không hiển thị" },
+        { "type": "text", "id": "label", "label": "Mô tả ảnh (không hiện trên trang)" },
         { "type": "url", "id": "link", "label": "Liên kết (không bắt buộc)" }
       ]
     },
