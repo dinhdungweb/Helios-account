@@ -12,19 +12,21 @@
     "main": {
       "type": "black-tortoise-landing",
       "blocks": {
-        "card_pendant": {
-          "type": "card",
-          "settings": {
-            "image": "shopify://shop_images/2a7b350c754f65e18401561afb64bac63ac0dcdf.webp",
-            "label": "Mặt dây Huyền Vũ",
-            "link": ""
-          }
-        },
         "card_ring": {
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/1c476a045ed019290e70b6711a57559e4c63fa6b.webp",
+            "name": "BLACK TORTOISE RING",
             "label": "Nhẫn Huyền Vũ",
+            "link": ""
+          }
+        },
+        "card_pendant": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/2a7b350c754f65e18401561afb64bac63ac0dcdf.webp",
+            "name": "BLACK TORTOISE INARI PENDANT",
+            "label": "Mặt dây Huyền Vũ",
             "link": ""
           }
         },
@@ -32,6 +34,7 @@
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/86794bea67a10518db7a90bc909863f9f0ce485f.webp",
+            "name": "BLACK TORTOISE CHAIN",
             "label": "Vòng tay Huyền Vũ",
             "link": ""
           }
@@ -68,8 +71,8 @@
         }
       },
       "block_order": [
-        "card_pendant",
         "card_ring",
+        "card_pendant",
         "card_bracelet",
         "slide_1",
         "slide_2",
