@@ -158,7 +158,7 @@
   #BlackTortoise-{{ section.id }} .btl__text--one { width: calc(830 * var(--u)); margin-top: calc(25 * var(--u)); }
   #BlackTortoise-{{ section.id }} .btl__text--two { width: calc(830 * var(--u)); margin-top: calc(130 * var(--u)); }
   #BlackTortoise-{{ section.id }} .btl__frame { position: relative; display: block; overflow: hidden; }
-  #BlackTortoise-{{ section.id }}.btl--soft .btl__frame::after { content: ''; position: absolute; inset: -1px; box-shadow: inset 0 0 calc(60 * var(--u)) calc(18 * var(--u)) var(--btl-bg); pointer-events: none; }
+  #BlackTortoise-{{ section.id }}.btl--soft .btl__model::after { content: ''; position: absolute; inset: -1px; box-shadow: inset 0 0 calc(60 * var(--u)) calc(18 * var(--u)) var(--btl-bg); pointer-events: none; }
   #BlackTortoise-{{ section.id }} .btl__model { width: calc(1285 * var(--u)); height: calc(1120 * var(--u)); margin: calc(80 * var(--u)) auto 0; }
   #BlackTortoise-{{ section.id }} .btl__cards { display: flex; justify-content: center; flex-wrap: wrap; gap: calc(30 * var(--u)); width: calc(1285 * var(--u)); margin: calc(290 * var(--u)) auto 0; }
   #BlackTortoise-{{ section.id }} .btl__card { flex: 0 0 calc(408 * var(--u)); height: calc(552 * var(--u)); }
@@ -190,7 +190,7 @@
     #BlackTortoise-{{ section.id }} .btl__text--one { width: calc(270 * var(--u)); margin-top: calc(40 * var(--u)); }
     #BlackTortoise-{{ section.id }} .btl__cards { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: calc(12 * var(--u)); width: 100%; margin-top: calc(70 * var(--u)); }
     #BlackTortoise-{{ section.id }} .btl__card { flex: none; width: calc(262 * var(--u)); height: calc(253 * var(--u)); }
-    #BlackTortoise-{{ section.id }}.btl--soft .btl__frame::after { box-shadow: inset 0 0 calc(20 * var(--u)) calc(6 * var(--u)) var(--btl-bg); }
+    #BlackTortoise-{{ section.id }}.btl--soft .btl__model::after { box-shadow: inset 0 0 calc(20 * var(--u)) calc(6 * var(--u)) var(--btl-bg); }
     #BlackTortoise-{{ section.id }} .btl__text--two { width: calc(310 * var(--u)); margin-top: calc(110 * var(--u)); }
     #BlackTortoise-{{ section.id }} .btl__marquee { width: 100%; height: calc(250 * var(--u)); margin-top: calc(85 * var(--u)); }
     #BlackTortoise-{{ section.id }} .btl__marquee::before, #BlackTortoise-{{ section.id }} .btl__marquee::after { display: none; }
@@ -210,7 +210,7 @@
   "class": "section-black-tortoise-landing",
   "settings": [
     { "type": "color", "id": "background_color", "label": "Màu nền", "default": "#000000" },
-    { "type": "checkbox", "id": "soft_edges", "label": "Làm mờ viền ảnh bàn tay và ảnh sản phẩm", "default": true },
+    { "type": "checkbox", "id": "soft_edges", "label": "Làm mờ viền ảnh bàn tay", "default": true },
     { "type": "header", "content": "Phần đầu trang" },
     { "type": "image_picker", "id": "hero_image", "label": "Ảnh hero", "info": "Tỉ lệ khoảng 1920 × 975" },
     { "type": "image_picker", "id": "hero_image_mobile", "label": "Ảnh hero mobile (không bắt buộc)", "info": "Để trống sẽ dùng ảnh PC" },
