@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -6,19 +15,25 @@
         "card_pendant": {
           "type": "card",
           "settings": {
-            "label": "Mặt dây Huyền Vũ"
+            "image": "shopify://shop_images/2a7b350c754f65e18401561afb64bac63ac0dcdf.webp",
+            "label": "Mặt dây Huyền Vũ",
+            "link": ""
           }
         },
         "card_ring": {
           "type": "card",
           "settings": {
-            "label": "Nhẫn Huyền Vũ"
+            "image": "shopify://shop_images/1c476a045ed019290e70b6711a57559e4c63fa6b.webp",
+            "label": "Nhẫn Huyền Vũ",
+            "link": ""
           }
         },
         "card_bracelet": {
           "type": "card",
           "settings": {
-            "label": "Vòng tay Huyền Vũ"
+            "image": "shopify://shop_images/86794bea67a10518db7a90bc909863f9f0ce485f.webp",
+            "label": "Vòng tay Huyền Vũ",
+            "link": ""
           }
         },
         "slide_1": {
@@ -45,12 +60,15 @@
       "settings": {
         "background_color": "#000000",
         "soft_edges": true,
+        "hero_image": "shopify://shop_images/8ea7d8a0ddee348a5ff57c06503069c6521aca07.webp",
+        "title_image": "shopify://shop_images/b5669ebc400d8a5e7ad36c516c1dd7dfd6735733.webp",
         "title": "Huyền Vũ",
-        "marquee_speed": 25,
-        "pause_marquee": false,
         "intro": "<p>Trong Tứ Tượng, Huyền Vũ trấn giữ phương Bắc, gắn với hành Thủy và hình ảnh rùa rắn quấn quanh, biểu trưng cho sự bền bỉ.</p>",
+        "model_image": "shopify://shop_images/f3a335e82b845999ca6a32ebfb91b1d03847dc90.webp",
         "text_1": "<p>Không cần ồn ào để chứng tỏ sức mạnh. Có những người chỉ lặng lẽ đứng vững.</p>",
-        "text_2": "<p>Mai rùa là sự che chở.<br/>Thân rắn là sự linh hoạt.<br/>Một tĩnh, một động, chung một hình hài.<br/>Đủ vững để đứng, đủ mềm để đi xa.</p>"
+        "text_2": "<p>Mai rùa là sự che chở.<br/>Thân rắn là sự linh hoạt.<br/>Một tĩnh, một động, chung một hình hài.<br/>Đủ vững để đứng, đủ mềm để đi xa.</p>",
+        "marquee_speed": 25,
+        "pause_marquee": false
       }
     }
   },
