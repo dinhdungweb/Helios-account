@@ -37,6 +37,26 @@
     "slideshow_AUtEr7": {
       "type": "slideshow",
       "blocks": {
+        "image_nNNj6R": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/banner_19x9_d1c60d69-5cb3-441e-b924-2a03ea50d7a8.webp",
+            "mobile_image": "shopify://shop_images/banner_45.webp",
+            "slide_link": "shopify://collections/huyen-vu",
+            "subheading": "",
+            "title": "",
+            "title_size": 60,
+            "title_width": 12,
+            "heading_h1": false,
+            "text": "",
+            "enlarge_text": true,
+            "button_label": "",
+            "button_style": "button",
+            "overlay_position": "position--hcenter position--bottom",
+            "overlay_position_mobile": "position--hcenter-xs position--vcenter-xs"
+          }
+        },
         "image_KarRwm": {
           "type": "image",
           "settings": {
@@ -69,25 +89,6 @@
             "heading_h1": false,
             "text": "",
             "enlarge_text": false,
-            "button_label": "",
-            "button_style": "button",
-            "overlay_position": "position--hcenter position--bottom",
-            "overlay_position_mobile": "position--hcenter-xs position--vcenter-xs"
-          }
-        },
-        "image_nNNj6R": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/DSC9916_a65b8ea6-d7ff-44e2-b53a-c58fc6cfa296.jpg",
-            "mobile_image": "shopify://shop_images/45_copy.jpg",
-            "slide_link": "shopify://pages/helios-store-hang-da",
-            "subheading": "",
-            "title": "",
-            "title_size": 60,
-            "title_width": 12,
-            "heading_h1": false,
-            "text": "",
-            "enlarge_text": true,
             "button_label": "",
             "button_style": "button",
             "overlay_position": "position--hcenter position--bottom",
@@ -176,9 +177,9 @@
         }
       },
       "block_order": [
+        "image_nNNj6R",
         "image_KarRwm",
         "image_HkUphA",
-        "image_nNNj6R",
         "image_qbHR3Y",
         "image_3Aawga",
         "image_nw333M",
