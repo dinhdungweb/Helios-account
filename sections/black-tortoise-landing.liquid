@@ -42,12 +42,13 @@
   </div>
 
   <div class="btl__intro">
-    <h1 class="btl__title">
+    <h1 class="btl__title{% if section.settings.title_image != blank and section.settings.title_image.aspect_ratio < 3 %} btl__title--crop{% endif %}">
       {%- if section.settings.title_image != blank -%}
         {%- assign title_alt = section.settings.title_image.alt | default: section.settings.title -%}
         {{ section.settings.title_image | image_url: width: 1500 | image_tag: widths: '400, 800, 1100, 1500', sizes: '(max-width: 749px) 65vw, 1045px', loading: 'eager', alt: title_alt }}
       {%- else -%}
-        <span class="btl__title-text">{{ section.settings.title | escape }}</span>
+        {%- if request.design_mode -%}<span class="btl__empty btl__title-empty" aria-hidden="true">Ảnh chữ Huyền Vũ (PNG nền trong suốt)</span>{%- endif -%}
+        <span class="btl__sr">{{ section.settings.title | escape }}</span>
       {%- endif -%}
     </h1>
     {%- if section.settings.intro != blank -%}
@@ -145,9 +146,12 @@
   #BlackTortoise-{{ section.id }} .btl__hero { position: relative; width: 100%; max-width: 1920px; height: calc(975 * var(--u)); margin: 0 auto; overflow: hidden; }
   #BlackTortoise-{{ section.id }} .btl__hero::after { content: ''; position: absolute; inset: auto 0 0; height: 22%; background: linear-gradient(to bottom, transparent, var(--btl-bg)); pointer-events: none; }
   #BlackTortoise-{{ section.id }} .btl__intro { padding-top: calc(75 * var(--u)); }
-  #BlackTortoise-{{ section.id }} .btl__title { width: calc(1045 * var(--u)); margin: 0 auto; font-size: calc(180 * var(--u)); line-height: 1.15; text-align: center; }
+  #BlackTortoise-{{ section.id }} .btl__title { width: calc(1045 * var(--u)); margin: 0 auto; }
   #BlackTortoise-{{ section.id }} .btl__title img { height: auto; }
-  #BlackTortoise-{{ section.id }} .btl__title-text { display: block; font-family: 'UTM Copperplate', 'Font-1785468145119', 'Copperplate', 'Times New Roman', serif; font-weight: 700; white-space: nowrap; text-transform: uppercase; color: #c9ccd0; background: linear-gradient(180deg, #fff 15%, #8b9096 50%, #e6e8ea 62%, #6d7176 90%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  /* Ảnh chữ xuất dạng vuông, thừa viền trống: chỉ lấy phần giữa */
+  #BlackTortoise-{{ section.id }} .btl__title--crop img { height: calc(230 * var(--u)); object-fit: cover; }
+  #BlackTortoise-{{ section.id }} .btl__title .btl__title-empty { height: calc(190 * var(--u)); }
+  #BlackTortoise-{{ section.id }} .btl__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   #BlackTortoise-{{ section.id }} .btl__text { margin: 0 auto; color: rgba(255,255,255,.7); font-family: 'Font-1785468145119', 'Copperplate', 'Copperplate Gothic Light', Georgia, serif; font-size: calc(25 * var(--u)); font-weight: 600; line-height: 1.35; text-align: center; text-transform: uppercase; text-wrap: balance; }
   #BlackTortoise-{{ section.id }} .btl__text p { margin: 0; text-wrap: inherit; font: inherit; color: inherit; }
   #BlackTortoise-{{ section.id }} .btl__text--intro { width: calc(1025 * var(--u)); margin-top: calc(35 * var(--u)); }
@@ -177,7 +181,9 @@
     #BlackTortoise-{{ section.id }} { --u: calc(100vw / 402); }
     #BlackTortoise-{{ section.id }} .btl__hero { height: calc(224 * var(--u)); }
     #BlackTortoise-{{ section.id }} .btl__intro { padding-top: calc(26 * var(--u)); }
-    #BlackTortoise-{{ section.id }} .btl__title { width: calc(262 * var(--u)); font-size: calc(45 * var(--u)); }
+    #BlackTortoise-{{ section.id }} .btl__title { width: calc(262 * var(--u)); }
+    #BlackTortoise-{{ section.id }} .btl__title--crop img { height: calc(58 * var(--u)); }
+    #BlackTortoise-{{ section.id }} .btl__title .btl__title-empty { height: calc(48 * var(--u)); }
     #BlackTortoise-{{ section.id }} .btl__text { font-size: calc(11 * var(--u)); }
     #BlackTortoise-{{ section.id }} .btl__text--intro { width: calc(270 * var(--u)); margin-top: calc(10 * var(--u)); }
     #BlackTortoise-{{ section.id }} .btl__model { width: 100%; height: calc(335 * var(--u)); margin-top: calc(10 * var(--u)); }
@@ -208,8 +214,8 @@
     { "type": "header", "content": "Phần đầu trang" },
     { "type": "image_picker", "id": "hero_image", "label": "Ảnh hero", "info": "Tỉ lệ khoảng 1920 × 975" },
     { "type": "image_picker", "id": "hero_image_mobile", "label": "Ảnh hero mobile (không bắt buộc)", "info": "Để trống sẽ dùng ảnh PC" },
-    { "type": "image_picker", "id": "title_image", "label": "Ảnh chữ Huyền Vũ (không bắt buộc)", "info": "PNG nền trong suốt, cắt sát chữ. Để trống sẽ hiện tiêu đề dạng chữ" },
-    { "type": "text", "id": "title", "label": "Tiêu đề", "default": "Huyền Vũ" },
+    { "type": "image_picker", "id": "title_image", "label": "Ảnh chữ Huyền Vũ", "info": "PNG nền trong suốt, cắt sát chữ, rộng khoảng 1500px. Ảnh vuông sẽ tự lấy phần giữa. Dùng chung cho PC và mobile" },
+    { "type": "text", "id": "title", "label": "Mô tả ảnh chữ", "info": "Dành cho Google và trình đọc màn hình, không hiện trên trang", "default": "Huyền Vũ" },
     { "type": "richtext", "id": "intro", "label": "Đoạn giới thiệu" },
     { "type": "header", "content": "Phần giữa trang" },
     { "type": "image_picker", "id": "model_image", "label": "Ảnh bàn tay", "info": "Tỉ lệ khoảng 1285 × 1120" },
